@@ -13,6 +13,8 @@ const STEP = CARD_W + GAP
 const CENTER_EXTRA_H = 87
 const MAX_CARD_H = BASE_H + CENTER_EXTRA_H
 const STAGE_RESERVED_H = 320 // 160px clear above and below the centered card
+// phones stack the corner copy into taller blocks above and below the row
+const MOBILE_STAGE_RESERVED_H = 380
 
 function ScrambleText({ text, active, duration, className }) {
   const display = useScramble(text, { active, duration })
@@ -62,8 +64,10 @@ export function ProjectCarousel({ active }) {
   // bottom) are fixed; on laptop-height screens the full-size center card
   // would run into them, so shrink the row until it fits between.
   useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 767px)')
     const fit = () => {
-      const scale = Math.min(1, (window.innerHeight - STAGE_RESERVED_H) / MAX_CARD_H)
+      const reserved = mobile.matches ? MOBILE_STAGE_RESERVED_H : STAGE_RESERVED_H
+      const scale = Math.min(1, (window.innerHeight - reserved) / MAX_CARD_H)
       stageRef.current.style.transform = scale < 1 ? `scale(${scale})` : ''
     }
     fit()

@@ -27,3 +27,25 @@
   color: #000000;
   white-space: nowrap;
 }
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 32px 24px;
+  }
+
+  .row,
+  .contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .row {
+    font-size: var(--fs-m-caption);
+  }
+
+  .title {
+    margin: 32px 0;
+    font-size: calc((100vw - 48px) / 11.7);
+  }
+}

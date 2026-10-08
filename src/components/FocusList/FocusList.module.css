@@ -62,3 +62,30 @@
   height: 100%;
   object-fit: cover;
 }
+
+@media (max-width: 767px) {
+  .row {
+    padding: 16px 24px;
+  }
+
+  .label {
+    font-size: var(--fs-m-h1);
+  }
+}
+
+/* Touch has no hover: a tap leaves a stale pointer behind, and the scroll
+   hit-test would keep lighting up whichever row slides under it. */
+@media (hover: none) {
+  .floatImage {
+    display: none;
+  }
+
+  .row.active {
+    background: none;
+  }
+
+  .row.active .label {
+    color: #ffffff;
+    font-weight: 500;
+  }
+}

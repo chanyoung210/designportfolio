@@ -7,6 +7,7 @@ const KICC_CASE_STUDY = {
   pageBackground: '#F5F7F8',
   heroStacked: true,
   heroImage: 'portfolio/kicc/img_visual.png',
+  heroImageMo: 'portfolio/kicc/img_visual_mo.png', // phones (max-width: 767px)
   heroBar: {
     title: '한국정보통신',
     subtitle: 'Korea Information & Communications Tour Bus & Tax Refund',
@@ -128,6 +129,7 @@ const KICC_CASE_STUDY = {
 const KOOKMIN_CASE_STUDY = {
   pageBackground: '#F5F7F8',
   heroImage: 'portfolio/kookmin/img_visual.png',
+  heroImageMo: 'portfolio/kookmin/img_visual_mo.png', // phones (max-width: 767px)
   promo: {
     title: 'Promotion Design',
     body: 'KB국민은행 블랙프라이데이 제안서용으로 제작한 프로모션 디자인입니다. 12개 제휴 브랜드 결제 시 자동 페이백과 럭키드로우 응모까지, 사용자의 행동을 최소화하면서 혜택을 빠르게 인지시킬 수 있도록 배너와 상세 페이지를 구성했습니다.',
@@ -143,6 +145,7 @@ const KOOKMIN_CASE_STUDY = {
 const FORCANS_CASE_STUDY = {
   pageBackground: '#F5F7F8',
   heroImage: 'portfolio/forcans/img_visual.png', // full-screen visual, no title bar
+  heroImageMo: 'portfolio/forcans/img_visual_mo.png', // phones (max-width: 767px)
   promo: {
     title: 'Promotion Design',
     body: '포켄스 강아지의 날 메가위크 프로모션에서 배너와 이벤트 페이지 디자인을 담당한 개인 작업입니다. 할인 혜택과 웰컴 쿠폰 등\n프로모션 정보를 사용자가 한눈에 파악할 수 있도록 비주얼과 레이아웃을 구성했습니다.',
@@ -158,6 +161,7 @@ const FORCANS_CASE_STUDY = {
 const ALMOND_CASE_STUDY = {
   pageBackground: '#F5F7F8',
   heroImage: 'portfolio/almond/img_visual.png',
+  heroImageMo: 'portfolio/almond/img_visual_mo.png', // phones (max-width: 767px)
   heroBar: {
     title: 'almond',
     subtitle: 'UI Design & Developer Handoff',
@@ -186,6 +190,7 @@ const ALMOND_CASE_STUDY = {
         heading: '반복 수정으로 줄어드는 신규 UI 제작 시간',
         body: '학생·지점·본사 UI를 단독 담당하며 수정과 QA 추가 화면에 대응했습니다.\n상시 업무까지 병행해 신규 UI 제작에 집중할 수 있는 시간은 주당 1~2일이었습니다.',
         panel: 'portfolio/almond/img_define_schedule.png',
+        panelMo: 'portfolio/almond/img_define_schedule_mo.png',
       },
       {
         label: 'Problem 02',
@@ -299,6 +304,7 @@ const ALMOND_CASE_STUDY = {
 const AIWEB_CASE_STUDY = {
   pageBackground: '#F5F7F8',
   heroImage: 'portfolio/aiweb/img_visual.png',
+  heroImageMo: 'portfolio/aiweb/img_visual_mo.png', // phones (max-width: 767px)
   heroBar: {
     title: 'AIWEB',
     subtitle: 'AIWEB Website Redesign',
@@ -395,6 +401,7 @@ const AIWEB_CASE_STUDY = {
       label: 'UX/UI CONCEPT',
       title: 'EXPERTISE\nMADE\nVISIBLE',
       image: 'portfolio/aiweb/img_concept_monitor.png',
+      imageMo: 'portfolio/aiweb/img_concept_monitor_mo.png',
       phones: 'portfolio/aiweb/img_concept_phones.png',
     },
     diagram: {
@@ -446,6 +453,7 @@ const AIWEB_CASE_STUDY = {
 
 const SLEEFIT_CASE_STUDY = {
   heroImage: 'portfolio/sleefit/img_visual.png',
+  heroImageMo: 'portfolio/sleefit/img_visual_mo.png', // phones (max-width: 767px)
   heroBar: {
     title: 'SleeFit',
     subtitle: 'SleeFit Workout Tracking App',

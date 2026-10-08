@@ -224,6 +224,18 @@ function InfoChart({ chart }) {
   return null
 }
 
+// Swaps in the phone art (the *_mo.png files) at the same breakpoint as the
+// CSS. <picture> is display: contents (index.css), so the <img> styles and
+// layout are exactly what they'd be without the wrapper.
+function Picture({ src, mobileSrc, ...imgProps }) {
+  return (
+    <picture>
+      {mobileSrc && <source media="(max-width: 767px)" srcSet={mobileSrc} />}
+      <img src={src} alt="" {...imgProps} />
+    </picture>
+  )
+}
+
 // Renders the reference case-study layout (hero -> intro -> gallery ->
 // before/after comparisons -> design system) from a project's `caseStudy`
 // data. Only KICC has that data filled in right now — this is the reusable
@@ -313,16 +325,18 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
     </div>
   )
 
+  const heroImage = <Picture src={cs.heroImage} mobileSrc={cs.heroImageMo} />
+
   return (
     <Fragment>
       {!cs.heroImage ? null : cs.heroStacked ? (
         <div className={styles.heroStacked}>
           {heroBar}
-          <img src={cs.heroImage} alt="" />
+          {heroImage}
         </div>
       ) : (
         <div className={styles.hero}>
-          <img src={cs.heroImage} alt="" />
+          {heroImage}
           {heroBar}
           <div className={styles.scrollCue} aria-hidden="true">
             <span className={styles.scrollMouse}>
@@ -471,7 +485,7 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
           {cs.direction.concept && (
             <>
               <div className={styles.directionConcept} ref={registerSection}>
-                <img src={cs.direction.concept.image} alt="" loading="lazy" />
+                <Picture src={cs.direction.concept.image} mobileSrc={cs.direction.concept.imageMo} loading="lazy" />
                 <div className={styles.directionConceptText}>
                   <p>{cs.direction.concept.label}</p>
                   <h4>{cs.direction.concept.title}</h4>
@@ -520,7 +534,7 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
               </div>
               {p.panel && (
                 <div className={styles.definePanel} ref={registerSection}>
-                  <img src={p.panel} alt="" loading="lazy" />
+                  <Picture src={p.panel} mobileSrc={p.panelMo} loading="lazy" />
                 </div>
               )}
               {p.cards && (
@@ -986,7 +1000,7 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
                 key={chip.label}
                 ref={registerSection}
                 className={styles.removedChipWrap}
-                style={{ top: chip.top, left: chip.left, zIndex: chip.behind ? 0 : 3 }}
+                style={{ top: chip.top, left: chip.left, '--x': chip.left, zIndex: chip.behind ? 0 : 3 }}
               >
                 <div
                   className={`${styles.removedChip} glass ${chip.faded ? styles.removedChipFaded : ''}`}

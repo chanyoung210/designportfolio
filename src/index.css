@@ -39,6 +39,15 @@
   --lh-tight: 1.1;
   --lh-heading: 1.25;
   --lh-body: 1.6;
+
+  /* Phone type scale (max-width: 767px). Desktop sizes differ per page and
+     per case study; on phones every text style maps onto one of these six. */
+  --fs-m-display: 36px;
+  --fs-m-h1: 26px;
+  --fs-m-h2: 20px;
+  --fs-m-h3: 17px;
+  --fs-m-body: 15px;
+  --fs-m-caption: 13px;
 }
 
 * {
@@ -107,6 +116,19 @@ h4 {
 
 :lang(en) {
   letter-spacing: normal;
+}
+
+/* <picture> only swaps sources (phone art); keep it out of layout so the
+   <img> inside sizes and positions as if it were a direct child. */
+picture {
+  display: contents;
+}
+
+/* Narrow columns wrap Korean mid-word otherwise. */
+@media (max-width: 767px) {
+  body {
+    word-break: keep-all;
+  }
 }
 
 .glass {

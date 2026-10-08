@@ -27,7 +27,6 @@ const ROW_GROUPS = [
   ['08', '09', '10'],
 ]
 
-const GRID_PADDING_X = 200 // .grid's left+right padding
 const GAP = 8
 
 // Justified-row math: pick the one row height where each item's width
@@ -37,7 +36,8 @@ const GAP = 8
 function rowHeight(ids) {
   const ratioSum = ids.reduce((sum, id) => sum + IMAGES[id].w / IMAGES[id].h, 0)
   const gaps = (ids.length - 1) * GAP
-  return `calc((min(100vw, 1480px) - ${GRID_PADDING_X + gaps}px) / ${ratioSum})`
+  // --grid-px is .grid's side padding (set in ContentGrid.module.css, narrower on phones)
+  return `calc((min(100vw, 1480px) - var(--grid-px) * 2 - ${gaps}px) / ${ratioSum})`
 }
 
 export function ContentGrid() {
@@ -94,7 +94,7 @@ export function ContentGrid() {
       </div>
       <div className={styles.grid}>
         {ROW_GROUPS.map((ids) => (
-          <div key={ids.join('')} className={styles.row} style={{ height: rowHeight(ids) }}>
+          <div key={ids.join('')} className={styles.row} style={{ '--row-h': rowHeight(ids) }}>
             {ids.map((id) => (
               <div key={id} className={styles.item} style={{ aspectRatio: `${IMAGES[id].w} / ${IMAGES[id].h}` }}>
                 <img src={`portfolio/content/img_content_${id}.png`} alt="" />

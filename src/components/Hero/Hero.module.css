@@ -1,4 +1,8 @@
 .hero {
+  /* Every length in the photo + title composition is a multiple of --u, so on
+     phones they shrink as one piece and the photo never drifts off the title.
+     The composition is as wide as "DESIGN" (~572u); the photo sits inside it. */
+  --u: 1px;
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -15,12 +19,12 @@
 
 .photo {
   position: absolute;
-  top: -17px;
-  right: 218px;
-  width: 342px;
-  height: 388px;
+  top: calc(-17 * var(--u));
+  right: calc(218 * var(--u));
+  width: calc(342 * var(--u));
+  height: calc(388 * var(--u));
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: calc(4 * var(--u));
   z-index: 0;
   opacity: 0;
 }
@@ -40,8 +44,14 @@
 .icons {
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin-bottom: 8px;
+  gap: calc(2 * var(--u));
+  margin-bottom: calc(8 * var(--u));
+}
+
+.icons img,
+.tagline img {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
 }
 
 .starRotated {
@@ -49,19 +59,25 @@
 }
 
 .line {
-  font-size: calc(var(--fs-120) * 0.84 + 2px);
+  font-size: calc((120 * 0.84 + 2) * var(--u));
 }
 
 .design {
-  font-size: calc(var(--fs-240) * 0.64505 + 2px);
+  font-size: calc((240 * 0.64505 + 2) * var(--u));
 }
 
 .tagline {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: calc(var(--fs-24) - 2px);
+  gap: calc(4 * var(--u));
+  font-size: calc((24 - 2) * var(--u));
   transition: opacity 300ms ease;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --u: calc((100vw - 48px) / 580);
+  }
 }
 
 .fadeIn {

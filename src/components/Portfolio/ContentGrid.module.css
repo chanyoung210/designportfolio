@@ -30,6 +30,7 @@
 }
 
 .grid {
+  --grid-px: 100px; /* also read by rowHeight() in ContentGrid.jsx */
   position: relative;
   z-index: 1;
   display: flex;
@@ -38,12 +39,14 @@
   max-width: 1480px;
   margin: 0 auto;
   box-sizing: border-box;
-  padding: 100vh 100px 8px;
+  padding: 100vh var(--grid-px) 8px;
 }
 
+/* --row-h is set per row by rowHeight() in ContentGrid.jsx */
 .row {
   display: flex;
   gap: 8px;
+  height: var(--row-h);
 }
 
 .item {
@@ -57,4 +60,31 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+@media (max-width: 767px) {
+  .titleSticky {
+    padding-top: 80px;
+  }
+
+  /* the line is ~6.63em wide: fill the 24px-guttered row instead of the 88px floor */
+  .titleSticky span {
+    font-size: calc((100vw - 48px) / 6.7);
+    letter-spacing: 2px;
+  }
+
+  .grid {
+    --grid-px: 24px;
+  }
+
+  /* one image per line, full width at its own aspect-ratio */
+  .row {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .item {
+    height: auto;
+    border-radius: 12px;
+  }
 }

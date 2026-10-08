@@ -71,3 +71,56 @@
   font-size: var(--fs-14);
   color: #c2c2c2;
 }
+
+@media (max-width: 767px) {
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    min-height: 0;
+    padding: 120px 24px 80px;
+  }
+
+  .heading,
+  .info {
+    position: static;
+  }
+
+  .heading {
+    gap: 16px;
+  }
+
+  .title {
+    font-size: var(--fs-m-h2);
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    font-size: var(--fs-m-body);
+  }
+
+  .info {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .infoColumn {
+    gap: 12px;
+  }
+
+  .infoTitle,
+  .sub {
+    font-size: var(--fs-m-caption);
+  }
+
+  .main {
+    font-size: var(--fs-m-body);
+  }
+
+  /* the e-mail pair is too wide to share a line with its neighbour */
+  .infoRow {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+}

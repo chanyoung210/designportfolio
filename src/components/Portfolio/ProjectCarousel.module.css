@@ -162,3 +162,41 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Phones: title + top copy stacked at the top, the two bottom lines stacked
+   at the bottom; ProjectCarousel.jsx reserves the extra height for them. */
+@media (max-width: 767px) {
+  .title {
+    top: 80px;
+    left: 24px;
+    font-size: var(--fs-m-h1);
+  }
+
+  .topRight,
+  .bottomLeft,
+  .bottomRight {
+    left: 24px;
+    right: 24px;
+    max-width: none;
+    font-size: var(--fs-m-caption);
+    text-align: left;
+    white-space: normal;
+  }
+
+  .topRight {
+    top: 124px;
+  }
+
+  .bottomLeft {
+    bottom: 64px;
+  }
+
+  .bottomRight {
+    bottom: 36px;
+  }
+
+  /* the stage is scaled to ~0.75 on phones; this lands the tags near 13px */
+  .cardTags {
+    font-size: 17px;
+  }
+}

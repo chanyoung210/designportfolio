@@ -202,3 +202,20 @@
 .volumeButton:hover .volumeIcon {
   background-color: #ffffff;
 }
+
+@media (max-width: 767px) {
+  .nav,
+  .nav.scrolled {
+    width: calc(100vw - 32px);
+    height: 52px;
+    padding: 0 16px;
+  }
+
+  .links {
+    gap: 20px;
+  }
+
+  .links a {
+    font-size: var(--fs-m-caption);
+  }
+}

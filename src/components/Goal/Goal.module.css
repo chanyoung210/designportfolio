@@ -72,3 +72,34 @@
 .testimonials span {
   color: #6b6b6b; /* author tag sits back */
 }
+
+@media (max-width: 767px) {
+  .goal {
+    height: auto;
+    min-height: 100vh;
+    padding: 120px 24px;
+  }
+
+  .content {
+    width: auto;
+    gap: 32px;
+  }
+
+  /* words wrap freely instead of shrinking the three fixed lines to ~22px */
+  .headline {
+    font-size: var(--fs-m-display);
+  }
+
+  .line {
+    white-space: normal;
+  }
+
+  .caption {
+    font-size: var(--fs-m-caption);
+  }
+
+  .testimonials {
+    gap: 16px;
+    font-size: var(--fs-m-body);
+  }
+}
