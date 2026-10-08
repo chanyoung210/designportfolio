@@ -181,6 +181,68 @@ export function ProjectCarousel({ active }) {
     return () => clearTimeout(timer)
   }, [active])
 
+  // Phones: a horizontal swipe on the cards scrolls the page through the
+  // same scrub (one card per card-width of finger travel, snapping to the
+  // nearest card on release), so swiping and vertical scrolling drive one
+  // row. Vertical pans stay native — .stage is touch-action: pan-y there.
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 767px)').matches) return
+    const stage = stageRef.current
+    const last = PROJECTS.length - 1
+    let drag = null
+
+    const onDown = (e) => {
+      const st = scrollTriggerRef.current // only exists once the entrance has played
+      if (!st || e.pointerType === 'mouse' || !e.isPrimary) return
+      const scale = stage.getBoundingClientRect().width / stage.offsetWidth
+      const perCard = (st.end - st.start) / last
+      drag = { x: e.clientX, y: e.clientY, dx: 0, scrollY: window.scrollY, perCard, ratio: perCard / (STEP * scale) }
+    }
+
+    const onMove = (e) => {
+      if (!drag) return
+      const dx = e.clientX - drag.x
+      if (!drag.locked) {
+        const dy = e.clientY - drag.y
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return
+        if (Math.abs(dy) > Math.abs(dx)) {
+          drag = null // a vertical gesture: the browser scrolls the page
+          return
+        }
+        drag.locked = true
+      }
+      drag.dx = dx
+      window.scrollTo({ top: drag.scrollY - dx * drag.ratio, behavior: 'instant' })
+    }
+
+    const onUp = () => {
+      if (drag?.locked) {
+        const st = scrollTriggerRef.current
+        const from = Math.round((drag.scrollY - st.start) / drag.perCard)
+        let to = Math.round((window.scrollY - st.start) / drag.perCard)
+        if (to === from && Math.abs(drag.dx) > 30) to -= Math.sign(drag.dx) // a short flick still turns a card
+        to = Math.max(0, Math.min(last, to))
+        window.scrollTo({ top: st.start + to * drag.perCard, behavior: 'smooth' })
+      }
+      drag = null
+    }
+
+    const onCancel = () => {
+      drag = null
+    }
+
+    stage.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onCancel)
+    return () => {
+      stage.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
+    }
+  }, [])
+
   return (
     <div ref={wrapRef} id="portfolio-part1" className={styles.wrap}>
       <div className={styles.sticky}>

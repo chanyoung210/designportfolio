@@ -64,7 +64,15 @@ export function FocusList() {
   // triggers the reverse immediately (no accumulation needed that way).
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reducedMotion) return
+    // Phones (and reduced motion) scroll straight through: no freeze, no row
+    // exit. Nav still hands its link targets here, so just scroll there.
+    if (reducedMotion || window.matchMedia('(max-width: 767px)').matches) {
+      const onNavJump = (e) => {
+        if (e.detail?.targetY != null) window.scrollTo({ top: e.detail.targetY })
+      }
+      window.addEventListener('focuslist:nav-jump', onNavJump)
+      return () => window.removeEventListener('focuslist:nav-jump', onNavJump)
+    }
 
     let removeListeners = () => {}
 

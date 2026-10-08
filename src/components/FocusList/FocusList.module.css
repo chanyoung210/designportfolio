@@ -63,29 +63,18 @@
   object-fit: cover;
 }
 
+/* Phones: the longest label ("Vibe Web Publishing", ~9.8em in bold) spans
+   the 24px-guttered row. The row highlight stays; the preview image doesn't. */
 @media (max-width: 767px) {
   .row {
-    padding: 16px 24px;
+    padding: 24px;
   }
 
   .label {
-    font-size: var(--fs-m-h1);
+    font-size: calc((100vw - 48px) / 10);
   }
-}
 
-/* Touch has no hover: a tap leaves a stale pointer behind, and the scroll
-   hit-test would keep lighting up whichever row slides under it. */
-@media (hover: none) {
   .floatImage {
     display: none;
-  }
-
-  .row.active {
-    background: none;
-  }
-
-  .row.active .label {
-    color: #ffffff;
-    font-weight: 500;
   }
 }

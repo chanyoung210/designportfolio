@@ -195,6 +195,11 @@
     bottom: 36px;
   }
 
+  /* horizontal swipes go to ProjectCarousel.jsx; vertical ones scroll the page */
+  .stage {
+    touch-action: pan-y;
+  }
+
   /* the stage is scaled to ~0.75 on phones; this lands the tags near 13px */
   .cardTags {
     font-size: 17px;
