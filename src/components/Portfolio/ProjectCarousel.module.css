@@ -196,7 +196,7 @@
   }
 
   /* horizontal swipes go to ProjectCarousel.jsx; vertical ones scroll the page */
-  .stage {
+  .sticky {
     touch-action: pan-y;
   }
 

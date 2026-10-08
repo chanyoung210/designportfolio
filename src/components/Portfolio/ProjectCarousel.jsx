@@ -181,29 +181,40 @@ export function ProjectCarousel({ active }) {
     return () => clearTimeout(timer)
   }, [active])
 
-  // Phones: a horizontal swipe on the cards scrolls the page through the
-  // same scrub (one card per card-width of finger travel, snapping to the
-  // nearest card on release), so swiping and vertical scrolling drive one
-  // row. Vertical pans stay native — .stage is touch-action: pan-y there.
+  // Phones: a horizontal swipe anywhere on the section scrolls the page
+  // through the same scrub (one card per card-width of finger travel,
+  // snapping to the nearest card on release), so swiping and vertical
+  // scrolling drive one row.
+  //
+  // Touch events, not pointer events + touch-action alone: real thumbs swipe
+  // in arcs, and once a diagonal drift crossed the browser's threshold it
+  // claimed the gesture as a vertical scroll (pointercancel), stranding the
+  // row between cards. The first 8px decide the axis; once it's horizontal
+  // every touchmove is preventDefault-ed, so the browser can't take it over.
   useEffect(() => {
     if (!window.matchMedia('(max-width: 767px)').matches) return
     const stage = stageRef.current
+    const area = stage.parentElement // .sticky: the cards plus the copy around them
     const last = PROJECTS.length - 1
     let drag = null
+    let swallowClick = false
 
-    const onDown = (e) => {
+    const onStart = (e) => {
+      swallowClick = false
       const st = scrollTriggerRef.current // only exists once the entrance has played
-      if (!st || e.pointerType === 'mouse' || !e.isPrimary) return
+      if (!st || e.touches.length > 1) return
+      const t = e.touches[0]
       const scale = stage.getBoundingClientRect().width / stage.offsetWidth
       const perCard = (st.end - st.start) / last
-      drag = { x: e.clientX, y: e.clientY, dx: 0, scrollY: window.scrollY, perCard, ratio: perCard / (STEP * scale) }
+      drag = { x: t.clientX, y: t.clientY, dx: 0, scrollY: window.scrollY, perCard, ratio: perCard / (STEP * scale) }
     }
 
     const onMove = (e) => {
       if (!drag) return
-      const dx = e.clientX - drag.x
+      const t = e.touches[0]
+      const dx = t.clientX - drag.x
       if (!drag.locked) {
-        const dy = e.clientY - drag.y
+        const dy = t.clientY - drag.y
         if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return
         if (Math.abs(dy) > Math.abs(dx)) {
           drag = null // a vertical gesture: the browser scrolls the page
@@ -211,11 +222,12 @@ export function ProjectCarousel({ active }) {
         }
         drag.locked = true
       }
+      e.preventDefault()
       drag.dx = dx
       window.scrollTo({ top: drag.scrollY - dx * drag.ratio, behavior: 'instant' })
     }
 
-    const onUp = () => {
+    const onEnd = () => {
       if (drag?.locked) {
         const st = scrollTriggerRef.current
         const from = Math.round((drag.scrollY - st.start) / drag.perCard)
@@ -223,23 +235,28 @@ export function ProjectCarousel({ active }) {
         if (to === from && Math.abs(drag.dx) > 30) to -= Math.sign(drag.dx) // a short flick still turns a card
         to = Math.max(0, Math.min(last, to))
         window.scrollTo({ top: st.start + to * drag.perCard, behavior: 'smooth' })
+        swallowClick = true // releasing over a card must not open its modal
       }
       drag = null
     }
 
-    const onCancel = () => {
-      drag = null
+    const onClick = (e) => {
+      if (!swallowClick) return
+      swallowClick = false
+      e.stopPropagation()
     }
 
-    stage.addEventListener('pointerdown', onDown)
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerup', onUp)
-    window.addEventListener('pointercancel', onCancel)
+    area.addEventListener('touchstart', onStart, { passive: true })
+    area.addEventListener('touchmove', onMove, { passive: false })
+    area.addEventListener('touchend', onEnd)
+    area.addEventListener('touchcancel', onEnd)
+    area.addEventListener('click', onClick, true)
     return () => {
-      stage.removeEventListener('pointerdown', onDown)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-      window.removeEventListener('pointercancel', onCancel)
+      area.removeEventListener('touchstart', onStart)
+      area.removeEventListener('touchmove', onMove)
+      area.removeEventListener('touchend', onEnd)
+      area.removeEventListener('touchcancel', onEnd)
+      area.removeEventListener('click', onClick, true)
     }
   }, [])
 
