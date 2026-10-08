@@ -3501,49 +3501,26 @@ h3.principlesTitle {
     max-width: 75%;
   }
 
+  /* One square card per row — near the desktop card size, so the charts'
+     px gaps and strokes keep their proportions. minmax(0, …): Safari sized
+     the track from the svgs' 300px default width and pushed cards off-screen. */
   .infoGrid {
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
     margin-top: 32px;
     padding: 0 16px;
   }
 
-  /* The charts' gaps, corners and strokes were fixed px sized for the
-     desktop chart area (~279px); in a ~126px card the waffle squares turned
-     into dots and the bars thinned out. cqw (1% of the card's content width)
-     keeps the desktop proportions at any size: 12px = 4.3cqw there, etc. */
   .infoCard {
-    container-type: inline-size;
-    padding: 20px;
+    padding: 40px;
   }
 
-  .infoCard > .chartBars {
-    gap: 4.3cqw;
-  }
-
-  .infoCard .chartBarCol span {
-    border-radius: 2.15cqw 2.15cqw 0 0;
-  }
-
-  .infoWaffle {
-    gap: 2.15cqw;
-  }
-
-  .infoWaffle i {
-    border-radius: 1.43cqw;
-  }
-
-  /* area chart: main line 4px, dashed comparison 3px (6 6), peak marker 1.5px */
-  .infoSvg path[stroke='#2a76f2'] {
-    stroke-width: 1.43cqw;
-  }
-
-  .infoSvg path[stroke-dasharray] {
-    stroke-width: 1.08cqw;
-    stroke-dasharray: 2.15cqw 2.15cqw;
-  }
-
-  .infoSvg line {
-    stroke-width: 0.54cqw;
+  /* Safari can't resolve height: 100% against the card's aspect-ratio height
+     (it fell back to 150px and stretched the cards past the grid, into the
+     next section) — size the charts square from their width instead. */
+  .infoSvg {
+    height: auto;
+    aspect-ratio: 1;
   }
 
   .compareGrid {
