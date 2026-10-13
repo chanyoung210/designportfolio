@@ -21,7 +21,7 @@ const IMAGES = {
 
 // Row groups match the reference layout: 2 items, 3, 2, 3.
 const ROW_GROUPS = [
-  // ['01', '02'], // TEMP hidden (smiley character shots) — uncomment to bring back
+  ['01', '02'],
   ['03', '04', '05'],
   ['06', '07'],
   ['08', '09', '10'],
@@ -68,6 +68,17 @@ export function ContentGrid() {
         scrollTrigger: { trigger: wrap, start: 'top 300%', end: 'top top', scrub: 0.6 },
       }
     )
+    // Soft blur once the grid starts scrolling up over the pinned title.
+    // em-based so it reads equally subtle at desktop and phone font sizes.
+    const tweenBlur = gsap.fromTo(
+      title,
+      { filter: 'blur(0em)' },
+      {
+        filter: 'blur(0.03em)',
+        ease: 'none',
+        scrollTrigger: { trigger: wrap, start: 'top top', end: '+=400', scrub: 0.6 },
+      }
+    )
     // Fade the title fully out as Review scrolls in, finishing well
     // before the sticky pin itself releases (see .grid's padding-bottom).
     const tweenOut = gsap.fromTo(
@@ -82,6 +93,8 @@ export function ContentGrid() {
     return () => {
       tweenIn.scrollTrigger?.kill()
       tweenIn.kill()
+      tweenBlur.scrollTrigger?.kill()
+      tweenBlur.kill()
       tweenOut.scrollTrigger?.kill()
       tweenOut.kill()
     }
