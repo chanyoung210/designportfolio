@@ -29,7 +29,7 @@ const INFO_COLUMNS = [
     title: 'Works',
     pairs: [
       { top: '(주)지피티코리아', topTier: 'main', bottom: '2024. 07 ~ 2026. 05', bottomTier: 'sub' },
-      { top: '제이엘투자그룹', topTier: 'main', bottom: '2022. 05 ~ 2023. 12', bottomTier: 'sub' },
+      { top: '제이엘투자그룹', topTier: 'main', bottom: '2022. 05 ~ 2024. 01', bottomTier: 'sub' },
     ],
   },
   {
