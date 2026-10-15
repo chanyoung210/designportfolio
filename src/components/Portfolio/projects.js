@@ -460,7 +460,7 @@ const SLEEFIT_CASE_STUDY = {
     side: ['PLAYING', 'WITH', 'THE', 'DESIGN'],
   },
   background: {
-    title: 'Background.',
+    title: 'Overview',
     body: '400회 이상 웨이트 트레이닝을 기록하며, 광고와 복잡한 화면 구성으로 운동 기록의 흐름이 끊기는 불편을 경험했습니다.\n이를 바탕으로 운동 탐색과 세트 기록에 집중한 iOS 앱, 슬리핏을 기획하고 AI 개발 도구를 활용해 직접 구현했습니다.',
     meta: [
       { label: 'Year', value: '2026. 08 - 09' },
@@ -469,9 +469,11 @@ const SLEEFIT_CASE_STUDY = {
       { label: 'Platform', value: 'iOS' },
     ],
   },
+  // label + title + body: the same section head the light case studies use
   interview: {
-    title: 'Interview.',
-    body: '개인적으로 느낀 불편이 다른 사용자에게도 나타나는지 확인하기 위해, 웨이트 트레이닝 경험이 있는 지인 3명을 인터뷰했습니다. 운동 기록 방식과 사용 중 불편, 다른 앱으로 전환하지 않는 이유를 살펴봤습니다.',
+    label: 'Interview',
+    title: '개인적으로 느낀 불편이\n다른 사용자에게도 나타나는지 확인했습니다.',
+    body: '웨이트 트레이닝 경험이 있는 지인 3명을 인터뷰해,\n운동 기록 방식과 사용 중 불편, 다른 앱으로 전환하지 않는 이유를 살펴봤습니다.',
     items: [
       {
         label: '가설',
@@ -513,7 +515,8 @@ const SLEEFIT_CASE_STUDY = {
     ],
   },
   insight: {
-    title: 'Insight.',
+    label: 'Insight',
+    title: '인터뷰에서 확인한\n세 가지 인사이트',
     image: 'portfolio/sleefit/img_insight.png',
     items: [
       {
@@ -531,27 +534,32 @@ const SLEEFIT_CASE_STUDY = {
     ],
   },
   problems: {
-    title: 'Define.',
+    label: 'Define',
+    title: '운동 기록의 흐름을 끊는\n세 가지 문제를 정의했습니다.',
     items: [
       {
         video: 'portfolio/sleefit/video_problem.mp4',
-        title: '01. 운동 변경 시 길어지는 탐색',
+        label: 'Problem 01',
+        heading: '운동 변경 시 길어지는 탐색',
         body: '혼잡한 환경에서는 예정된 운동을 다른 종목으로 바꿔야 합니다.\n필요한 종목을 빠르게 찾기 어려워, 탐색이 운동 사이의 휴식 시간을 차지합니다.',
       },
       {
         images: ['portfolio/sleefit/img_problem_01.png', 'portfolio/sleefit/img_problem_02.png'],
-        title: '02. 기록 외 요소가 함께 차지하는 화면',
+        label: 'Problem 02',
+        heading: '기록 외 요소가 함께 차지하는 화면',
         body: '운동 기록을 주로 사용하는 참여자들에게 광고와 부가 기능의 우선순위는 낮았습니다.\n기록에 필요한 정보와 조작에 집중할 수 있도록 화면 구성을 정리할 필요가 있습니다.',
       },
       {
         images: ['portfolio/sleefit/img_problem_03.png', 'portfolio/sleefit/img_problem_04.png'],
-        title: '03. 누적 횟수를 다시 시작하는 부담',
+        label: 'Problem 03',
+        heading: '누적 횟수를 다시 시작하는 부담',
         body: '쌓아온 운동 횟수를 새 앱에서도 이어가고 싶지만, 처음부터 시작해야 한다는 부담이 있습니다.\n앱을 바꾸더라도 누적 횟수를 반영할 수 있는 방법이 필요합니다.',
       },
     ],
   },
   solution: {
-    title: 'Solution.',
+    label: 'Solution',
+    title: '운동 탐색과 세트 기록에\n집중한 화면으로 설계했습니다.',
     items: [
       { image: 'portfolio/sleefit/img_solution_fleek.png', painPoint: 'Pain Point', label: 'Fleek' },
       { image: 'portfolio/sleefit/img_solution_gymwork.png', painPoint: 'Pain Point', label: 'Gymwork' },
@@ -560,11 +568,13 @@ const SLEEFIT_CASE_STUDY = {
       background: 'portfolio/sleefit/bg_solution_detail.png',
       left: 'portfolio/sleefit/img_solution_detail_left.png',
       right: 'portfolio/sleefit/img_solution_detail_right.png',
+      label: 'Solution 01',
       heading: '다음 운동을 쉽게 찾는 분류 구조',
       body: '운동을 부위와 장비 기준으로 분류하고, 목록에서 여러 종목을 함께 살펴볼 수 있도록 구성했습니다.\n운동 순서가 바뀌어도 필요한 종목을 찾아 기록을 이어갈 수 있도록 설계했습니다.',
     },
   },
   removedFeatures: {
+    label: 'Solution 02',
     heading: '운동 기록에 집중한 화면 구성',
     body: '사용 빈도가 낮았던 커뮤니티와 유료 부가 기능을 제외하고, 광고 없이 기록할 수 있도록 구성했습니다.\n세트 입력과 휴식 타이머, 운동 이력 등 기록을 이어가는 데 필요한 기능을 중심으로 정리했습니다.',
     phone1: 'portfolio/sleefit/img_removed_phone_01.png',
@@ -587,13 +597,15 @@ const SLEEFIT_CASE_STUDY = {
     },
   },
   workoutCount: {
+    label: 'Solution 03',
     heading: '이전 누적 운동 횟수 이어가기',
     body: '새 앱에서 운동 횟수를 0부터 시작하는 부담을 줄이기 위해, 기존 누적 횟수를 직접 입력할 수 있도록 구성했습니다.\n온보딩에서 입력하고 설정에서 수정하며, 슬리핏에서 완료한 운동 횟수를 이어서 쌓을 수 있습니다.',
     phone1: 'portfolio/sleefit/img_workout_count_phone_01.png',
     phone2: 'portfolio/sleefit/img_workout_count_phone_02.png',
   },
   retrospective: {
-    title: 'Review & Iteration.',
+    label: 'Review & Iteration',
+    title: '약 3주간 실제 운동에 사용하며\n확인한 변화',
     items: [
       {
         title: '필요한 운동을 바로 찾아 기록',

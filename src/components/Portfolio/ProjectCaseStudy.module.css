@@ -140,22 +140,28 @@
 h3.sectionTitle {
   margin: 0 0 28px;
   font-family: var(--font-pretendard);
-  font-size: 106px;
+  font-size: 56px;
   font-weight: 700;
+  line-height: 1.2;
   color: #ffffff;
   letter-spacing: 0;
 }
 
+/* SleeFit overview: AIWEB's centered overview, on dark */
 .background h3.sectionTitle {
-  margin: 0;
+  margin: 0 0 32px;
+  font-size: 28px;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .backgroundBody {
-  margin: 24px 0 60px;
-  font-size: 15px;
-  line-height: 1.6;
+  margin: 0 0 72px;
+  font-size: 20px;
+  line-height: 1.75;
   color: #c9c9c9;
   white-space: pre-line;
+  word-break: keep-all;
 }
 
 .backgroundMeta {
@@ -166,16 +172,16 @@ h3.sectionTitle {
 .backgroundMetaItem {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 }
 
 .backgroundMetaLabel {
-  font-size: 14px;
+  font-size: 16px;
   color: #c9c9c9;
 }
 
 .backgroundMetaValue {
-  font-size: 14px;
+  font-size: 16px;
   color: #ffffff;
 }
 
@@ -708,7 +714,14 @@ h3.defineTitle {
   font-weight: 400;
   line-height: 1.6;
   color: #cdcdcd;
-  white-space: pre-line;
+  word-break: keep-all;
+}
+
+/* one line per sentence; one that doesn't fit splits into even halves
+   instead of leaving a one-word orphan */
+.defineRow p span {
+  display: block;
+  text-wrap: balance;
 }
 
 /* 1888px light card (16px from each edge) with the 1600px schedule panel centered */
@@ -2103,91 +2116,145 @@ h3.principlesTitle {
   }
 }
 
-.interviewSection {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding-top: 200px;
+/* ── SleeFit (dark) ──
+   Same skeleton as the light case studies: label + headline + body heads and
+   text cards 180px from the edge, almond's .defineRow for each problem /
+   solution, and the media under it 16px from the edge. */
+.wrap:has(> .interviewSection) {
+  max-width: none;
 }
 
-.interviewRow {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+.sfHead {
+  padding: 0 180px;
 }
 
-.interviewBody {
+h3.sfTitle {
   margin: 0;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+  white-space: pre-line;
+}
+
+.sfBody {
+  margin: 24px 0 0;
+  font-size: 20px;
+  line-height: 1.7;
   color: #c9c9c9;
   white-space: pre-line;
 }
 
+.sfCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 80px;
+  padding: 0 180px;
+}
+
+.sfCard {
+  padding: 40px;
+  border-radius: 8px;
+  background: #111111;
+}
+
+.sfCard span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #8d8d8d;
+}
+
+.sfCard h4 {
+  margin: 48px 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.sfCard p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #c9c9c9;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.interviewSection {
+  padding-top: 160px;
+}
+
+/* 가설 / 대상, laid out like the overview meta */
 .interviewList {
   display: flex;
-  justify-content: space-between;
-  gap: 40px;
+  gap: 80px;
+  margin-top: 60px;
+  padding: 0 180px;
 }
 
 .interviewItem {
+  flex: 1;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 12px;
 }
 
 .interviewLabel {
-  flex: 0 0 auto;
-  font-size: 15px;
-  font-weight: 400;
-  color: #c9c9c9;
+  font-size: 16px;
+  color: #8d8d8d;
 }
 
 .interviewValue {
-  flex: 1;
   margin: 0;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
+  line-height: 1.6;
   color: #ffffff;
-  white-space: pre-line;
+  word-break: keep-all;
 }
 
-.qaList {
+/* 2 x 2 text cards, AIWEB's stakeholder cards on dark */
+.qaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
   margin-top: 80px;
+  padding: 0 180px;
 }
 
-.qaLine {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  height: 1px;
-  background: #696969;
-}
-
-.qaRow {
+.qaCard {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
   gap: 40px;
-  padding: 60px 0;
+  min-height: 280px;
+  padding: 40px;
+  border-radius: 8px;
+  background: #111111;
+  box-sizing: border-box;
 }
 
 .qaQuestion {
-  flex: 0 0 auto;
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
   color: #ffffff;
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 .qaAnswer {
-  flex: 1;
   margin: 0;
-  text-align: right;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.7;
   color: #c9c9c9;
-  white-space: pre-line;
+  word-break: keep-all;
+  text-wrap: pretty;
 }
 
 .qaAnswer strong {
@@ -2195,57 +2262,33 @@ h3.principlesTitle {
   font-weight: 700;
 }
 
+/* photo band; its cards go translucent so the gym shows through */
 .insightSection {
-  width: 100vw;
-  height: 100vh;
-  margin-left: calc(50% - 50vw);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  margin-top: 160px;
+  padding: 160px 0;
+  box-sizing: border-box;
   background: center / cover no-repeat;
 }
 
-.insightList {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 64px;
+.insightSection .sfCard {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
-.insightList h3.sectionTitle {
-  margin: 0;
+.problemsSection,
+.solutionSection {
+  padding-top: 160px;
 }
 
-.insightItemTitle {
-  margin: 0 0 16px;
-  font-family: var(--font-pretendard);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.6;
-  color: #ffffff;
-}
-
-.insightItemBody {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: #c9c9c9;
-  white-space: pre-line;
-}
-
-.problemsSection {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  padding: 200px 16px 0;
-  box-sizing: border-box;
-}
-
-.problemsSection h3.sectionTitle {
-  max-width: 1560px;
-  margin: 0 auto 40px;
-  text-align: left;
+.problemsCard,
+.problemsGrid,
+.solutionRow {
+  margin: 80px 16px 0;
 }
 
 .problemsCard video {
@@ -2254,35 +2297,15 @@ h3.principlesTitle {
   border-radius: 12px;
 }
 
-.problemsText {
-  width: fit-content;
-  margin: 40px auto 120px;
-}
-
-.problemsTitle {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.problemsBody {
-  margin: 12px 0 0;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: #c9c9c9;
-  white-space: pre-line;
-}
-
 .problemsGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
+/* media heights are the 1920 sizes as ratios, so they shrink with the screen */
 .problemsGridCell {
-  height: 700px;
+  aspect-ratio: 4 / 3;
   border-radius: 12px;
   overflow: hidden;
   background: #0a0a0a;
@@ -2298,18 +2321,6 @@ h3.principlesTitle {
   object-fit: contain;
 }
 
-.solutionSection {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  padding: 200px 16px 0;
-  box-sizing: border-box;
-}
-
-.solutionSection h3.sectionTitle {
-  max-width: 1560px;
-  margin: 0 auto 48px;
-}
-
 .solutionRow {
   display: flex;
   gap: 16px;
@@ -2320,7 +2331,7 @@ h3.principlesTitle {
 }
 
 .solutionBox {
-  height: 870px;
+  aspect-ratio: 936 / 870;
   border-radius: 12px;
   background: #0a0a0a;
   overflow: hidden;
@@ -2358,12 +2369,13 @@ h3.principlesTitle {
   text-align: center;
 }
 
+.solutionPainPoint {
+  color: #595959;
+}
+
 .solutionDetail {
-  width: calc(100vw - 32px);
-  margin-left: calc(50% - 50vw + 16px);
-  margin-top: 16px;
+  margin: 16px 16px 0;
   padding: 0 16px 0 0;
-  box-sizing: border-box;
   background-size: cover;
   background-position: center;
   border-radius: 12px;
@@ -2395,45 +2407,18 @@ h3.principlesTitle {
   width: 45%;
 }
 
-.solutionIntro {
-  max-width: 1560px;
-  margin: 0 auto 40px;
-}
-
-.solutionDetailHeading {
-  margin: 0 0 24px;
-  font-size: 40px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.solutionDetailBody {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 400;
-  color: #ffffff;
-  white-space: pre-line;
-}
-
+/* Solution 02 / 03 follow Solution 01 at almond's 200px row spacing. The chip
+   wrappers can poke past a narrow screen's edge (the chip inside is pulled
+   back by translate), so clip them instead of letting the page scroll sideways. */
 .removedSection {
-  max-width: 1560px;
-  margin: 0 auto;
   padding-top: 200px;
-  text-align: center;
-}
-
-.removedSection .solutionDetailHeading,
-.removedSection .solutionDetailBody {
-  max-width: 1560px;
-  margin-left: 0;
-  margin-right: 0;
-  text-align: left;
+  overflow-x: clip;
 }
 
 .removedStage {
   position: relative;
   max-width: 1000px;
-  margin: 60px auto 240px;
+  margin: 80px auto 240px;
   aspect-ratio: 4 / 3;
 }
 
@@ -2507,16 +2492,12 @@ h3.principlesTitle {
 }
 
 .removedGallery {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-top: 16px;
-  padding: 0 16px;
-  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
   gap: 16px;
-  height: 1080px;
+  aspect-ratio: 1888 / 1080;
+  margin: 16px 16px 0;
 }
 
 .removedGalleryCell {
@@ -2556,38 +2537,18 @@ h3.principlesTitle {
   right: 0;
   bottom: 42px;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   color: #c9c9c9;
 }
 
-.solutionPainPoint {
-  color: #595959;
-}
-
 .workoutCountSection {
-  max-width: 1560px;
-  margin: 0 auto;
-  padding-top: 200px;
-  padding-bottom: 120px;
-  text-align: center;
-}
-
-.retrospectiveSection {
-  padding: 200px 0;
-}
-
-.workoutCountSection .solutionDetailHeading,
-.workoutCountSection .solutionDetailBody {
-  max-width: 1560px;
-  margin-left: 0;
-  margin-right: 0;
-  text-align: left;
+  padding: 200px 0 120px;
 }
 
 .workoutStage {
   position: relative;
   max-width: 1000px;
-  margin: 60px auto 0;
+  margin: 80px auto 0;
   aspect-ratio: 4 / 3;
 }
 
@@ -2605,6 +2566,86 @@ h3.principlesTitle {
   top: 4%;
   width: 33%;
   z-index: 2;
+}
+
+.retrospectiveSection {
+  padding: 160px 0;
+}
+
+/* laptops: three cards inside the 180px margins get narrow */
+@media (max-width: 1440px) {
+  .sfCard,
+  .qaCard {
+    padding: 32px;
+  }
+
+  .sfCard h4 {
+    margin-top: 32px;
+    font-size: 20px;
+  }
+
+  .sfCard p {
+    font-size: 16px;
+  }
+}
+
+/* tablets: 24px margins and stacked cards, like the other case studies */
+@media (max-width: 1024px) {
+  .background {
+    padding: 120px 24px 0;
+  }
+
+  .sfHead,
+  .sfCards,
+  .interviewList,
+  .qaGrid {
+    padding: 0 24px;
+  }
+
+  .sfCards,
+  .qaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .qaCard {
+    min-height: 0;
+  }
+
+  .interviewSection,
+  .problemsSection,
+  .solutionSection {
+    padding-top: 120px;
+  }
+
+  .insightSection {
+    margin-top: 120px;
+    padding: 120px 0;
+  }
+
+  .removedSection,
+  .workoutCountSection {
+    padding-top: 160px;
+  }
+
+  .retrospectiveSection {
+    padding: 120px 0;
+  }
+
+  .removedStage {
+    margin: 80px 24px 160px;
+  }
+
+  .workoutStage {
+    margin: 80px 24px 0;
+  }
+
+  /* The stage narrows, so right-hand chips spilled past the edge. left: X%
+     plus translate: -X% (--x is the chip's left) keeps each one inside while
+     keeping its relative spot. Set on the chip, not its wrapper: GSAP's reveal
+     writes an inline translate onto the wrapper. */
+  .removedChip {
+    translate: calc(var(--x) * -1) 0;
+  }
 }
 
 .introRow {
@@ -2933,34 +2974,6 @@ h3.principlesTitle {
 }
 
 
-/* SleeFit on laptop widths: these sections were sized for 1920 (1400/1560px
-   caps with no side padding), so below that their text ran into the screen
-   edge. Inset the text; images/cards keep their existing gutters. */
-@media (max-width: 1600px) {
-  .interviewSection,
-  .removedSection,
-  .workoutCountSection {
-    padding-inline: 40px;
-  }
-
-  .problemsSection h3.sectionTitle,
-  .solutionSection h3.sectionTitle,
-  .solutionSection .solutionDetailHeading,
-  .solutionSection .solutionDetailBody {
-    padding-inline: 24px;
-  }
-}
-
-/* almond Define on laptop widths: the right column narrows, so the hand-placed
-   line breaks left one- or two-syllable orphans ("…대응했습니 / 다."). Let it
-   flow instead and balance the last line. */
-@media (max-width: 1600px) {
-  .defineRow p {
-    white-space: normal;
-    text-wrap: pretty;
-  }
-}
-
 /* Phones. Each case study was set at its own desktop sizes (section titles
    anywhere from 28px to 106px); here every text style maps onto the shared
    --fs-m-* scale in index.css by role:
@@ -2989,7 +3002,8 @@ h3.principlesTitle {
   h3.systemTitle,
   h3.developmentTitle,
   h3.finalTitle,
-  h3.principlesTitle {
+  h3.principlesTitle,
+  h3.sfTitle {
     font-size: var(--fs-m-h1);
     line-height: 1.35;
     text-wrap: pretty;
@@ -3007,9 +3021,7 @@ h3.principlesTitle {
   .goalHeading,
   .finalCaption h4,
   .principlesItemTitle,
-  .insightItemTitle,
-  .problemsTitle,
-  .solutionDetailHeading {
+  .sfCard h4 {
     font-size: var(--fs-m-h2);
     line-height: 1.4;
     text-wrap: pretty;
@@ -3054,14 +3066,12 @@ h3.principlesTitle {
   .finalBody,
   .finalCaption p,
   .principlesItemBody,
-  .interviewBody,
   .interviewValue,
   .qaAnswer,
-  .insightItemBody,
-  .problemsBody,
+  .sfBody,
+  .sfCard p,
   .solutionCaption,
-  .diagramCircles span,
-  .solutionDetailBody {
+  .diagramCircles span {
     font-size: var(--fs-m-body);
     line-height: 1.65;
   }
@@ -3083,6 +3093,7 @@ h3.principlesTitle {
   .elementsAssets figcaption,
   .developmentScreens figcaption,
   .interviewLabel,
+  .sfCard span,
   .removedGalleryCaption {
     font-size: var(--fs-m-caption);
     line-height: 1.5;
@@ -3106,12 +3117,10 @@ h3.principlesTitle {
   .finalBody,
   .finalCaption p,
   .principlesItemBody,
-  .interviewBody,
   .interviewValue,
   .qaAnswer,
-  .insightItemBody,
-  .problemsBody,
-  .solutionDetailBody {
+  .sfBody,
+  .sfCard p {
     white-space: normal;
     text-wrap: pretty;
   }
@@ -3775,71 +3784,45 @@ h3.principlesTitle {
   }
 
   /* ── SleeFit ── */
-  .interviewSection {
-    padding: 80px 24px 0;
-  }
-
-  .interviewRow {
-    gap: 24px;
-  }
-
-  .interviewList {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .qaList {
-    margin-top: 40px;
-  }
-
-  .qaRow {
-    flex-direction: column;
-    gap: 8px;
-    padding: 32px 0;
-  }
-
-  .qaAnswer {
-    text-align: left;
-  }
-
-  .insightSection {
-    height: auto;
-    min-height: 100vh;
-    padding: 96px 24px;
-  }
-
-  .insightList {
-    gap: 32px;
-  }
-
-  .insightItemTitle {
-    margin-bottom: 8px;
-  }
-
+  .interviewSection,
   .problemsSection,
   .solutionSection {
     padding-top: 80px;
   }
 
-  /* these sections sit 16px from the edge for the media; text goes to 24px */
-  .problemsSection h3.sectionTitle,
-  .solutionSection h3.sectionTitle {
-    margin-bottom: 24px;
-    padding-inline: 8px;
+  .interviewList {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
   }
 
-  .solutionSection .solutionDetailHeading,
-  .solutionSection .solutionDetailBody {
-    padding-inline: 8px;
+  .qaGrid,
+  .sfCards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 40px;
   }
 
-  .problemsText {
-    width: auto;
-    margin: 24px 8px 64px;
+  .qaCard,
+  .sfCard {
+    min-height: 0;
+    gap: 16px;
+    padding: 24px;
   }
 
-  .problemsBody {
-    margin-top: 8px;
+  .sfCard h4 {
+    margin: 16px 0 8px;
+  }
+
+  .insightSection {
+    margin-top: 80px;
+    padding: 96px 0;
+  }
+
+  .problemsCard,
+  .problemsGrid,
+  .solutionRow {
+    margin-top: 32px;
   }
 
   .problemsGrid {
@@ -3849,14 +3832,6 @@ h3.principlesTitle {
   .problemsGridCell {
     height: auto;
     aspect-ratio: 3 / 4;
-  }
-
-  .solutionIntro {
-    margin-bottom: 24px;
-  }
-
-  .solutionDetailHeading {
-    margin-bottom: 12px;
   }
 
   .solutionRow {
@@ -3880,7 +3855,7 @@ h3.principlesTitle {
 
   .removedSection,
   .workoutCountSection {
-    padding: 80px 24px 0;
+    padding-top: 80px;
   }
 
   .workoutCountSection {
@@ -3891,7 +3866,7 @@ h3.principlesTitle {
      frames let the phones grow and spread further apart vertically. */
   .removedStage {
     aspect-ratio: 3 / 5;
-    margin: 40px auto 80px;
+    margin: 40px 24px 80px;
   }
 
   .removedPhoneWrap1 {
@@ -3908,7 +3883,7 @@ h3.principlesTitle {
 
   .workoutStage {
     aspect-ratio: 3 / 4;
-    margin-top: 40px;
+    margin: 40px 24px 0;
   }
 
   .workoutPhone1 {
@@ -3923,15 +3898,11 @@ h3.principlesTitle {
     width: 46%;
   }
 
-  /* The stage is a third of its desktop width, so right-hand chips spilled
-     past the edge. left: X% plus translate: -X% (--x is the chip's left)
-     keeps each one inside while keeping its relative spot. Set on the chip,
-     not its wrapper: GSAP's reveal writes an inline translate onto the wrapper.
-     scale shrinks the per-chip inline scale (1–1.5) to fit the phones' size. */
+  /* scale shrinks the per-chip inline scale (1–1.5) to fit the phones' size;
+     the translate that keeps chips inside the stage is in the tablet rules */
   .removedChip {
     gap: 6px;
     padding: 6px 10px;
-    translate: calc(var(--x) * -1) 0;
     scale: 0.65;
   }
 
@@ -3950,7 +3921,7 @@ h3.principlesTitle {
     grid-template-rows: none;
     grid-auto-rows: 200px;
     gap: 12px;
-    height: auto;
+    aspect-ratio: auto;
     margin-top: 12px;
   }
 
@@ -3959,6 +3930,6 @@ h3.principlesTitle {
   }
 
   .retrospectiveSection {
-    padding: 80px 24px;
+    padding: 80px 0;
   }
 }

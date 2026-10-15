@@ -327,6 +327,43 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
 
   const heroImage = <Picture src={cs.heroImage} mobileSrc={cs.heroImageMo} />
 
+  // SleeFit's sections reuse the light case studies' skeleton: a label +
+  // headline + body head, numbered text cards, and almond's label | heading row.
+  const sectionHead = (s) => (
+    <div className={styles.sfHead}>
+      <p className={styles.problemLabel} ref={registerSection}>{s.label}</p>
+      <h3 className={styles.sfTitle} ref={registerSection}>{s.title}</h3>
+      {s.body && <p className={styles.sfBody} ref={registerSection}>{s.body}</p>}
+    </div>
+  )
+
+  const numberedCards = (items) => (
+    <div className={styles.sfCards}>
+      {items.map((item, i) => (
+        <div key={item.title} className={styles.sfCard} ref={registerSection}>
+          <span>{String(i + 1).padStart(2, '0')}</span>
+          <h4>{item.title}</h4>
+          <p>{item.body}</p>
+        </div>
+      ))}
+    </div>
+  )
+
+  // each sentence (\n in the data) is its own line that balances when it wraps
+  const labelRow = (s) => (
+    <div className={styles.defineRow}>
+      <h4 ref={registerSection}>{s.label}</h4>
+      <div ref={registerSection}>
+        <h5>{s.heading}</h5>
+        <p>
+          {s.body.split('\n').map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+      </div>
+    </div>
+  )
+
   return (
     <Fragment>
       {!cs.heroImage ? null : cs.heroStacked ? (
@@ -525,13 +562,7 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
           <h3 className={styles.defineTitle} ref={registerSection}>{cs.define.title}</h3>
           {cs.define.problems.map((p) => (
             <div key={p.label} className={styles.defineProblem}>
-              <div className={styles.defineRow}>
-                <h4 ref={registerSection}>{p.label}</h4>
-                <div ref={registerSection}>
-                  <h5>{p.heading}</h5>
-                  <p>{p.body}</p>
-                </div>
-              </div>
+              {labelRow(p)}
               {p.panel && (
                 <div className={styles.definePanel} ref={registerSection}>
                   <Picture src={p.panel} mobileSrc={p.panelMo} loading="lazy" />
@@ -869,32 +900,25 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
 
       {cs.interview && (
         <div className={styles.interviewSection}>
-          <h3 className={styles.sectionTitle} ref={registerSection}>{cs.interview.title}</h3>
-          <div className={styles.interviewRow}>
-            <p className={styles.interviewBody} ref={registerSection}>{cs.interview.body}</p>
-            <div className={styles.interviewList}>
-              {cs.interview.items.map((item) => (
-                <div key={item.label} className={styles.interviewItem} ref={registerSection}>
-                  <span className={styles.interviewLabel}>{item.label}</span>
-                  <p className={styles.interviewValue}>{item.value}</p>
-                </div>
-              ))}
-            </div>
+          {sectionHead(cs.interview)}
+          <div className={styles.interviewList}>
+            {cs.interview.items.map((item) => (
+              <div key={item.label} className={styles.interviewItem} ref={registerSection}>
+                <span className={styles.interviewLabel}>{item.label}</span>
+                <p className={styles.interviewValue}>{item.value}</p>
+              </div>
+            ))}
           </div>
 
           {cs.interview.qa && (
-            <div className={styles.qaList}>
-              <div className={styles.qaLine} ref={registerSection} />
+            <div className={styles.qaGrid}>
               {cs.interview.qa.map((item) => (
-                <Fragment key={item.q}>
-                  <div className={styles.qaRow} ref={registerSection}>
-                    <h4 className={styles.qaQuestion}>{item.q}</h4>
-                    <p className={styles.qaAnswer}>
-                      {item.a.map((seg, i) => (typeof seg === 'string' ? seg : <strong key={i}>{seg.bold}</strong>))}
-                    </p>
-                  </div>
-                  <div className={styles.qaLine} ref={registerSection} />
-                </Fragment>
+                <div key={item.q} className={styles.qaCard} ref={registerSection}>
+                  <h4 className={styles.qaQuestion}>{item.q}</h4>
+                  <p className={styles.qaAnswer}>
+                    {item.a.map((seg, i) => (typeof seg === 'string' ? seg : <strong key={i}>{seg.bold}</strong>))}
+                  </p>
+                </div>
               ))}
             </div>
           )}
@@ -903,23 +927,17 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
 
       {cs.insight && (
         <div className={styles.insightSection} style={{ backgroundImage: `url(${cs.insight.image})` }}>
-          <div className={styles.insightList}>
-            <h3 className={styles.sectionTitle} ref={registerSection}>{cs.insight.title}</h3>
-            {cs.insight.items.map((item) => (
-              <div key={item.title} ref={registerSection}>
-                <h4 className={styles.insightItemTitle}>{item.title}</h4>
-                <p className={styles.insightItemBody}>{item.body}</p>
-              </div>
-            ))}
-          </div>
+          {sectionHead(cs.insight)}
+          {numberedCards(cs.insight.items)}
         </div>
       )}
 
       {cs.problems && (
         <div className={styles.problemsSection}>
-          <h3 className={styles.sectionTitle} ref={registerSection}>{cs.problems.title}</h3>
+          {sectionHead(cs.problems)}
           {cs.problems.items.map((item) => (
-            <Fragment key={item.title}>
+            <div key={item.label} className={styles.defineProblem}>
+              {labelRow(item)}
               {item.video ? (
                 <div className={styles.problemsCard} ref={registerSection}>
                   <video src={item.video} autoPlay loop muted playsInline />
@@ -933,61 +951,53 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
                   ))}
                 </div>
               )}
-              <div className={styles.problemsText} ref={registerSection}>
-                <h4 className={styles.problemsTitle}>{item.title}</h4>
-                <p className={styles.problemsBody}>{item.body}</p>
-              </div>
-            </Fragment>
+            </div>
           ))}
         </div>
       )}
 
       {cs.solution && (
         <div className={styles.solutionSection}>
-          <h3 className={styles.sectionTitle} ref={registerSection}>{cs.solution.title}</h3>
-          {cs.solution.detail && (
-            <div className={styles.solutionIntro}>
-              <h4 className={styles.solutionDetailHeading} ref={registerSection}>{cs.solution.detail.heading}</h4>
-              <p className={styles.solutionDetailBody} ref={registerSection}>{cs.solution.detail.body}</p>
-            </div>
-          )}
-          <div className={styles.solutionRow}>
-            {cs.solution.items.map((item) => (
-              <div key={item.label} className={styles.solutionCol} ref={registerSection}>
-                <div className={styles.solutionBox}>
-                  <div className={styles.solutionImageWrap}>
-                    <img src={item.image} alt="" />
+          {sectionHead(cs.solution)}
+          <div className={styles.defineProblem}>
+            {cs.solution.detail && labelRow(cs.solution.detail)}
+            <div className={styles.solutionRow}>
+              {cs.solution.items.map((item) => (
+                <div key={item.label} className={styles.solutionCol} ref={registerSection}>
+                  <div className={styles.solutionBox}>
+                    <div className={styles.solutionImageWrap}>
+                      <img src={item.image} alt="" />
+                    </div>
+                    <p className={styles.solutionCaption}>
+                      <span className={styles.solutionPainPoint}>{item.painPoint}</span> - {item.label}
+                    </p>
                   </div>
-                  <p className={styles.solutionCaption}>
-                    <span className={styles.solutionPainPoint}>{item.painPoint}</span> - {item.label}
-                  </p>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          {cs.solution.detail && (
-            <div
-              className={styles.solutionDetail}
-              style={{ backgroundImage: `url(${cs.solution.detail.background})` }}
-            >
-              <div className={styles.solutionDetailRow} ref={registerSection}>
-                <div className={styles.solutionDetailCol}>
-                  <img src={cs.solution.detail.left} alt="" />
-                </div>
-                <div className={styles.solutionDetailCol}>
-                  <img src={cs.solution.detail.right} alt="" />
-                </div>
-              </div>
+              ))}
             </div>
-          )}
+
+            {cs.solution.detail && (
+              <div
+                className={styles.solutionDetail}
+                style={{ backgroundImage: `url(${cs.solution.detail.background})` }}
+              >
+                <div className={styles.solutionDetailRow} ref={registerSection}>
+                  <div className={styles.solutionDetailCol}>
+                    <img src={cs.solution.detail.left} alt="" />
+                  </div>
+                  <div className={styles.solutionDetailCol}>
+                    <img src={cs.solution.detail.right} alt="" />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
       {cs.removedFeatures && (
         <div className={styles.removedSection}>
-          <h4 className={styles.solutionDetailHeading} ref={registerSection}>{cs.removedFeatures.heading}</h4>
-          <p className={styles.solutionDetailBody} ref={registerSection}>{cs.removedFeatures.body}</p>
+          {labelRow(cs.removedFeatures)}
           <div className={styles.removedStage}>
             <div className={styles.removedPhoneWrap1} ref={registerSection}>
               <img src={cs.removedFeatures.phone1} alt="" className={styles.removedPhoneImg1} />
@@ -1036,8 +1046,7 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
 
       {cs.workoutCount && (
         <div className={styles.workoutCountSection}>
-          <h4 className={styles.solutionDetailHeading} ref={registerSection}>{cs.workoutCount.heading}</h4>
-          <p className={styles.solutionDetailBody} ref={registerSection}>{cs.workoutCount.body}</p>
+          {labelRow(cs.workoutCount)}
           <div className={styles.workoutStage}>
             <img src={cs.workoutCount.phone1} alt="" className={styles.workoutPhone1} ref={registerSection} />
             <img src={cs.workoutCount.phone2} alt="" className={styles.workoutPhone2} ref={registerSection} />
@@ -1047,15 +1056,8 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
 
       {cs.retrospective && (
         <div className={styles.retrospectiveSection}>
-          <div className={styles.insightList}>
-            <h3 className={styles.sectionTitle} ref={registerSection}>{cs.retrospective.title}</h3>
-            {cs.retrospective.items.map((item) => (
-              <div key={item.title} ref={registerSection}>
-                <h4 className={styles.insightItemTitle}>{item.title}</h4>
-                <p className={styles.insightItemBody}>{item.body}</p>
-              </div>
-            ))}
-          </div>
+          {sectionHead(cs.retrospective)}
+          {numberedCards(cs.retrospective.items)}
         </div>
       )}
 
