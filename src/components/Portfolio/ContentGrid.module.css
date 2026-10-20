@@ -50,9 +50,17 @@
 }
 
 .item {
+  position: relative;
   height: 100%;
   border-radius: 20px;
   overflow: hidden;
+}
+
+/* stacked frames of an animated slot (Frames in ContentGrid.jsx);
+   the item's aspect-ratio sizes it since no frame is in flow */
+.item .frame {
+  position: absolute;
+  inset: 0;
 }
 
 .item img {

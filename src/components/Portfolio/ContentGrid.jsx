@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './ContentGrid.module.css'
@@ -11,7 +11,7 @@ const IMAGES = {
   '02': { w: 430, h: 462 },
   '03': { w: 430, h: 600 },
   '04': { w: 430, h: 600 },
-  '05': { w: 430, h: 600 },
+  '05': { w: 1182, h: 1330, frames: 3 }, // img_content_05_01..03.png
   '06': { w: 1021, h: 1541 },
   '07': { w: 874, h: 600 },
   '08': { w: 430, h: 429 },
@@ -28,6 +28,30 @@ const ROW_GROUPS = [
 ]
 
 const GAP = 8
+const FRAME_MS = 1500
+
+// GIF-style loop with no controls: every frame stays mounted and stacked
+// (so all are preloaded and a swap never flashes) and only the current
+// one is opaque. Reduced motion holds the first frame.
+function Frames({ id, count }) {
+  const [current, setCurrent] = useState(0)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setInterval(() => setCurrent((n) => (n + 1) % count), FRAME_MS)
+    return () => clearInterval(timer)
+  }, [count])
+
+  return Array.from({ length: count }, (_, i) => (
+    <img
+      key={i}
+      src={`portfolio/content/img_content_${id}_${String(i + 1).padStart(2, '0')}.png`}
+      alt=""
+      className={styles.frame}
+      style={{ opacity: i === current ? 1 : 0 }}
+    />
+  ))
+}
 
 // Justified-row math: pick the one row height where each item's width
 // (height * its own aspect ratio) sums exactly to the available row
@@ -110,7 +134,11 @@ export function ContentGrid() {
           <div key={ids.join('')} className={styles.row} style={{ '--row-h': rowHeight(ids) }}>
             {ids.map((id) => (
               <div key={id} className={styles.item} style={{ aspectRatio: `${IMAGES[id].w} / ${IMAGES[id].h}` }}>
-                <img src={`portfolio/content/img_content_${id}.png`} alt="" />
+                {IMAGES[id].frames ? (
+                  <Frames id={id} count={IMAGES[id].frames} />
+                ) : (
+                  <img src={`portfolio/content/img_content_${id}.png`} alt="" />
+                )}
               </div>
             ))}
           </div>
