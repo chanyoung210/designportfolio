@@ -35,7 +35,7 @@ const INFO_COLUMNS = [
   {
     title: 'Education',
     pairs: [
-      { top: '한양사이버대학교', topTier: 'main', bottom: '2027년도 졸업예정', bottomTier: 'sub' },
+      { top: '한양사이버대학교', topTier: 'main', bottom: ['뉴미디어디자인과', '2027년도 졸업예정'], bottomTier: 'sub' },
       { top: '[디지털디자인]웹 & 앱디자인', topTier: 'main', bottom: '2021. 09 ~ 2022. 03', bottomTier: 'sub' },
     ],
   },
@@ -120,7 +120,14 @@ export function About() {
               {col.pairs.map((pair) => (
                 <div key={pair.top} className={styles.infoPair}>
                   <span className={styles[pair.topTier]}>{pair.top}</span>
-                  <span className={styles[pair.bottomTier]}>{pair.bottom}</span>
+                  <span className={styles[pair.bottomTier]}>
+                    {/* an array renders "a · b" on one line (stacked on phones) */}
+                    {[].concat(pair.bottom).map((part) => (
+                      <span key={part} className={styles.part}>
+                        {part}
+                      </span>
+                    ))}
+                  </span>
                 </div>
               ))}
             </div>
