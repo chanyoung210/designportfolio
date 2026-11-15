@@ -75,6 +75,955 @@
   border-radius: 16px 0 0 16px;
 }
 
+/* haze: type-only opener, film inset 16px on the left, right and bottom.
+   Sizes are the 1920 design in vw, capped at the 1920 values. */
+.hazeHero {
+  padding-top: min(169px, 8.8vw);
+  color: #1b1b1d;
+}
+
+/* Same 2-column grid as the sections below (16px gutters): the title starts on
+   the page's 178px text edge, the meta on the right column's edge (968px). */
+.hazeHeroTop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.hazeHeroTitle {
+  padding-left: calc(min(178px, 9.27vw) - 17px); /* + 16px gutter + 1px side bearing = the 178px edge */
+}
+
+.hazeHeroTitle {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Instrument Sans', var(--font-pretendard);
+  font-weight: 600;
+  font-size: clamp(48px, 6.35vw, 122px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hazeHeroTitle em {
+  margin-top: 0.095em;
+  padding-left: 2.045em;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.03em;
+  letter-spacing: -0.02em;
+}
+
+.hazeHeroMeta {
+  margin: 0 0 min(13px, 0.68vw); /* lifts the last row's baseline onto "your haze."'s baseline */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.hazeHeroMeta div {
+  display: flex;
+  align-items: baseline;
+}
+
+/* mono caps labels, the same voice as the app's own section labels */
+.hazeHeroMeta dt {
+  flex: 0 0 96px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8e8e93;
+}
+
+.hazeHeroMeta dd {
+  margin: 0;
+  color: #3a3a3e;
+}
+
+.hazeHeroFilm {
+  position: relative;
+  margin: min(147px, 7.66vw) 16px 16px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.hazeHeroFilm video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hazeHeroFilm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* haze intro: photo | dark card, 16px gutters like the film above */
+.hazeIntro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 0 16px;
+}
+
+.hazeIntroImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 936 / 1800;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.hazeIntroCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 936 / 1196;
+  padding: min(100px, 5.2vw);
+  border-radius: 16px;
+  background: #1b1b1d;
+  color: #ffffff;
+}
+
+.hazeIntroCard h3 {
+  margin: 0;
+  font-size: clamp(28px, 2.4vw, 46px); /* same heading as every other section */
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
+}
+
+.hazeIntroCard p {
+  margin: 0;
+  text-align: right;
+  font-size: clamp(14px, 0.94vw, 18px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hazeIntroCard p span {
+  display: block;
+}
+
+/* haze approach: copy top-left and bottom-left, keyword sphere on the right.
+   1920 design in vw, capped at the 1920 values. */
+.hazeApproach {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(1643px, 85.6vw);
+  padding: min(160px, 8.33vw) min(178px, 9.27vw);
+  overflow-x: clip; /* the sphere canvas bleeds past the right edge */
+  color: #1b1b1d;
+  white-space: pre-line;
+}
+
+.hazeApproach > div:not(.hazeApproachOrb) {
+  position: relative;
+  z-index: 1;
+}
+
+/* every small label on the page speaks in the app's mono caps (as the hero meta) */
+.hazeApproachLabel {
+  margin: 0 0 min(16px, 0.83vw);
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8e8e93;
+}
+
+.hazeApproachLead {
+  margin: 0;
+  font-size: clamp(18px, 1.46vw, 28px);
+  line-height: 1.6;
+}
+
+.hazeApproachTitle {
+  margin: 0 0 min(32px, 1.67vw);
+  font-size: clamp(28px, 2.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+
+.hazeApproachBody {
+  margin: 0;
+  font-size: clamp(15px, 0.94vw, 18px);
+  line-height: 1.8;
+  color: #3a3a3e;
+}
+
+.hazeApproachOrb {
+  position: absolute;
+  left: min(741px, 38.6vw);
+  top: min(276px, 14.4vw);
+  width: min(1079px, 56.2vw);
+  aspect-ratio: 1;
+}
+
+/* centered shading so the rim reads evenly all the way round */
+.hazeApproachOrb::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff 70%, #f3f5f6 90%, #e6eaec 100%);
+}
+
+/* haze taste: full-bleed photo, screens staggered across its bottom edge.
+   Pure vw (1920 design) so the screens keep their place on the photo. */
+.hazeTaste {
+  position: relative;
+  height: 97.8vw;
+  color: #ffffff;
+  white-space: pre-line;
+}
+
+.hazeTasteBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1920 / 1200;
+  object-fit: cover;
+}
+
+.hazeTasteText {
+  position: relative;
+  padding: 7.55vw 0 0 14.84vw;
+}
+
+.hazeTaste .hazeApproachTitle {
+  margin-bottom: min(20px, 1.04vw);
+}
+
+.hazeTaste .hazeApproachBody {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hazeTasteScreens {
+  position: absolute;
+  top: 22.7vw;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.19vw;
+}
+
+.hazeTasteScreens img {
+  width: 17.6vw;
+  aspect-ratio: 1170 / 2532;
+  border-radius: 1.1vw;
+  box-shadow: 0 1.5vw 4vw rgba(0, 0, 0, 0.12);
+}
+
+.hazeTasteScreens img:nth-child(1) {
+  margin-top: 4.375vw;
+}
+
+.hazeTasteScreens img:nth-child(2) {
+  margin-top: 15.4vw;
+}
+
+.hazeTasteScreens img:nth-child(3) {
+  margin-top: 30.5vw;
+}
+
+/* haze devices: the two-phone mockup, centered */
+.hazeDevices {
+  padding: min(96px, 5vw) 20px min(128px, 6.67vw);
+}
+
+.hazeDevices img {
+  display: block;
+  aspect-ratio: 800 / 1400; /* holds its height while lazy-loading, so scroll triggers below stay put */
+  width: min(800px, 41.67vw);
+  margin: 0 auto;
+}
+
+/* haze home: copy top-left, three framed phones placed freely (1920 design) */
+.hazeHome {
+  position: relative;
+  min-height: min(1694px, 88.2vw);
+  padding: min(186px, 9.69vw) 0 0 min(409px, 21.3vw);
+  color: #1b1b1d;
+  white-space: pre-line;
+}
+
+.hazeHomePhones img {
+  position: absolute;
+  width: min(359px, 18.7vw);
+  filter: drop-shadow(0 min(24px, 1.25vw) min(40px, 2.08vw) rgb(17 17 19 / 0.08)); /* barely-there lift */
+}
+
+.hazeHomePhones img:nth-child(1) {
+  left: min(1230px, 64.06vw);
+  top: min(179px, 9.32vw);
+  width: min(419px, 21.82vw);
+}
+
+.hazeHomePhones img:nth-child(2) {
+  left: min(277px, 14.43vw);
+  top: min(600px, 31.25vw);
+}
+
+.hazeHomePhones img:nth-child(3) {
+  left: min(682px, 35.52vw);
+  top: min(801px, 41.72vw);
+}
+
+/* haze mood: copy, then mockup square | centered phone (16px gutters like the intro) */
+.hazeMood {
+  padding-top: min(160px, 8.33vw);
+  color: #1b1b1d;
+}
+
+.hazeMoodText {
+  padding-left: min(178px, 9.27vw);
+  white-space: pre-line;
+}
+
+.hazeMoodGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: min(44px, 2.3vw);
+  padding: 0 16px;
+}
+
+.hazeMoodMockup {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.hazeMoodPhoneCell {
+  display: grid;
+  place-items: center;
+}
+
+/* tall screenshots shown as framed phones, like the home section's exports
+   (same 712x1510 outer ratio, dark bezel, top of the screen kept) */
+.hazeMoodPhone,
+.hazeLibraryGrid .hazeLibraryPhone {
+  aspect-ratio: 712 / 1510;
+  object-fit: cover;
+  object-position: top;
+  border: min(6px, 0.31vw) solid #111113;
+}
+
+.hazeMoodPhone {
+  width: 34%;
+  border-radius: min(24px, 1.25vw);
+}
+
+/* haze library: tall photo | wide photo over a centered phone, then the album panel.
+   Same 16px gutters as the intro; images carry their own ratios. */
+.hazeLibrary {
+  padding-top: min(160px, 8.33vw);
+  color: #1b1b1d;
+}
+
+.hazeLibraryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  margin-top: min(44px, 2.3vw);
+  padding: 0 16px;
+}
+
+.hazeLibraryGrid img {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+}
+
+.hazeLibraryTall {
+  grid-row: span 2;
+  aspect-ratio: 936 / 1800;
+}
+
+.hazeLibraryWide {
+  aspect-ratio: 936 / 892;
+}
+
+.hazeLibraryPhoneCell {
+  display: grid;
+  place-items: center;
+}
+
+.hazeLibraryGrid .hazeLibraryPhone {
+  width: 40%; /* 372x789 at 1920, still inside the cell under the wide photo */
+  border-radius: min(18px, 0.94vw);
+}
+
+.hazeLibraryPanel {
+  grid-column: 1 / -1;
+  aspect-ratio: 1888 / 1200;
+}
+
+/* haze proto: copy centered on the left, live prototype on a dark panel right */
+.hazeProto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: min(160px, 8.33vw) 16px 16px;
+  color: #1b1b1d;
+}
+
+.hazeProtoText {
+  padding-left: calc(min(178px, 9.27vw) - 16px); /* + 16px gutter = the 178px edge */
+  white-space: pre-line;
+}
+
+/* near-black with a faint haze glow (navy → violet → pink → peach, like the
+   thumbnail), plus film grain from an SVG turbulence tile */
+.hazeProtoPanel {
+  position: relative;
+  aspect-ratio: 936 / 1080;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 45% at 22% 92%, rgb(232 70 150 / 0.32), transparent 70%),
+    radial-gradient(50% 35% at 85% 100%, rgb(240 190 140 / 0.18), transparent 70%),
+    radial-gradient(70% 55% at 70% 70%, rgb(90 80 210 / 0.3), transparent 72%),
+    radial-gradient(90% 60% at 40% 30%, rgb(30 40 120 / 0.35), transparent 75%),
+    #07070c;
+  overflow: hidden;
+}
+
+.hazeProtoPanel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* corner captions, the same sheet language as the logo guide
+   ("HAZE ... SYMBOL / ALIGNMENT GUIDE"): plain small caps, no pill, no glow */
+.hazeProtoCaption {
+  position: absolute;
+  z-index: 1;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.hazeProtoCaption:nth-of-type(1) { top: min(32px, 1.67vw); left: min(32px, 1.67vw); color: rgb(255 255 255 / 0.85); }
+.hazeProtoCaption:nth-of-type(2) { top: min(32px, 1.67vw); right: min(32px, 1.67vw); }
+.hazeProtoCaption:nth-of-type(3) { bottom: min(32px, 1.67vw); left: min(32px, 1.67vw); }
+.hazeProtoCaption:nth-of-type(4) { bottom: min(32px, 1.67vw); right: min(32px, 1.67vw); color: rgb(255 255 255 / 0.85); }
+
+/* HazeProtoPhone sets `scale` to fit the panel height */
+.hazeProtoPhone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 390px;
+  height: 844px;
+  border-radius: 44px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 0 0 7px #0e0e10; /* bezel */
+}
+
+/* haze brand: copy, then labelled 2-column image groups in the 1564 container
+   (same left edge as the mood sets) */
+.hazeBrand {
+  width: min(1564px, 81.46vw);
+  margin: 0 0 0 min(178px, 9.27vw);
+  padding: min(160px, 8.33vw) 0;
+  color: #1b1b1d;
+  white-space: pre-line;
+}
+
+.hazeBrandGroup {
+  margin-top: min(120px, 6.25vw);
+}
+
+.hazeBrandGroup:first-of-type {
+  margin-top: min(64px, 3.33vw);
+}
+
+.hazeBrandGroup .hazeApproachLabel {
+  margin-bottom: min(32px, 1.67vw);
+}
+
+.hazeBrandGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.hazeBrandGrid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.hazeBrandGrid .hazeBrandFull {
+  grid-column: 1 / -1;
+}
+
+/* haze credits: title left, two credit columns from the page's midline */
+.hazeCredits {
+  display: grid;
+  grid-template-columns: min(782px, 40.7vw) min(330px, 17.2vw) auto;
+  padding: min(160px, 8.33vw) 16px min(120px, 6.25vw) min(178px, 9.27vw);
+  color: #1b1b1d;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hazeCredits h3,
+.hazeCredits h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.hazeCredits dl {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 28px 0 0;
+}
+
+.hazeCredits dt {
+  font-weight: 600;
+}
+
+.hazeCredits dd {
+  margin: 0;
+  color: #3a3a3e;
+}
+
+/* mood sets (HazeMoodSets): proportions from the mock, stage width = 100cqw.
+   Tall wrapper + sticky stage = the pinned hold; --mood-hold is set inline. */
+.moodSets {
+  height: calc(100vh + var(--mood-hold));
+}
+
+.moodSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.moodStage {
+  container-type: inline-size;
+  justify-self: start;
+  width: min(1564px, 81.46vw);
+  margin-left: min(178px, 9.27vw); /* the page's text edge */
+  display: grid;
+}
+
+.moodSet {
+  grid-area: 1 / 1; /* sets share one spot; each replaces the last */
+  position: relative;
+  height: 51cqw;
+}
+
+.moodSquare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 51cqw;
+  aspect-ratio: 1;
+  border-radius: 2.3cqw;
+  overflow: hidden;
+}
+
+.moodSquare img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.moodLabel {
+  position: absolute;
+  left: 4.5cqw;
+  bottom: 5cqw;
+  margin: 0;
+  color: #ffffff;
+  font-size: 3.2cqw;
+  font-weight: 700;
+}
+
+.moodLabel i {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+}
+
+.moodCards {
+  position: absolute;
+  top: 6.4cqw;
+  left: 42.2cqw;
+  display: flex;
+  gap: 2cqw;
+}
+
+.moodCard {
+  width: 17.9cqw;
+  aspect-ratio: 1170 / 2532;
+  border-radius: 1.2cqw;
+  background: #e1e4e9;
+  box-shadow: 0 1cqw 3cqw rgb(0 0 0 / 0.1);
+}
+
+/* After the sets: copy 60px under the last square, then the auto-flowing strip.
+   The sticky box is 100vh with the set centered, so pull up by the empty space
+   under the square (set height = 51% of the stage width). */
+.moodFlow {
+  margin-top: calc(60px - (100vh - 0.51 * min(1564px, 81.46vw)) / 2);
+  padding-bottom: min(160px, 8.33vw);
+}
+
+.moodFlowText {
+  width: min(1564px, 81.46vw);
+  margin: 0 0 0 min(178px, 9.27vw);
+  white-space: pre-line;
+}
+
+.moodFlowStrip {
+  margin-top: min(44px, 2.3vw);
+  overflow: hidden;
+  pointer-events: none; /* autoplay only, nothing to grab */
+}
+
+.moodFlowTrack {
+  display: flex;
+  gap: min(24px, 1.25vw);
+  width: max-content;
+  padding-bottom: min(80px, 4.17vw); /* room for the low cards */
+  animation: moodFlow 90s linear infinite;
+}
+
+.moodFlowTrack img {
+  width: min(280px, 14.58vw);
+  aspect-ratio: 924 / 2000;
+  border-radius: min(16px, 0.83vw);
+}
+
+.moodFlowTrack img:nth-child(even) {
+  transform: translateY(min(80px, 4.17vw)); /* zigzag */
+}
+
+/* one copy = 18 cards + 18 gaps = 50% of the track + half a gap */
+@keyframes moodFlow {
+  to {
+    transform: translateX(calc(-50% - min(12px, 0.625vw)));
+  }
+}
+
+/* No motion: no hold, sets simply stacked. */
+@media (prefers-reduced-motion: reduce) {
+  .moodFlow {
+    margin-top: 0;
+  }
+
+  .moodFlowTrack {
+    animation: none;
+  }
+
+  .moodSets,
+  .moodSticky {
+    height: auto;
+  }
+
+  .moodSticky {
+    position: static;
+    padding: 64px 0;
+  }
+
+  .moodSet {
+    grid-area: auto;
+  }
+
+  .moodSet + .moodSet {
+    margin-top: 6.4cqw;
+  }
+}
+
+/* bleed so labels on the rim aren't clipped */
+.hazeApproachOrb canvas {
+  position: absolute;
+  left: -15%;
+  top: -15%;
+  width: 130%;
+  height: 130%;
+}
+
+@media (max-width: 1024px) {
+  .hazeHeroTop {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hazeHeroMeta {
+    margin: 0;
+    padding-left: calc(min(178px, 9.27vw) - 16px); /* under the title */
+  }
+
+  .hazeHeroFilm {
+    margin-top: 64px;
+  }
+
+  .hazeIntro {
+    grid-template-columns: 1fr;
+  }
+
+  .hazeIntroCard {
+    aspect-ratio: auto;
+    gap: 120px;
+  }
+
+  .hazeApproach {
+    min-height: 0;
+    gap: 48px;
+    padding: 120px 40px;
+  }
+
+  .hazeApproachOrb {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(640px, 100% - 80px);
+    margin: 0 auto;
+  }
+
+  .hazeTaste {
+    height: auto;
+    padding-bottom: 80px;
+  }
+
+  .hazeTasteText {
+    padding: 80px 40px 0;
+  }
+
+  .hazeTasteScreens {
+    position: relative;
+    top: auto;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 48px;
+    padding: 0 40px;
+  }
+
+  .hazeTasteScreens img,
+  .hazeTasteScreens img:nth-child(n) {
+    width: calc(50% - 12px);
+    margin-top: 0;
+    border-radius: 16px;
+  }
+
+  .hazeDevices img {
+    width: min(560px, 100%);
+  }
+
+  .hazeHome {
+    min-height: 0;
+    padding: 80px 40px;
+  }
+
+  .hazeHomePhones {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .hazeHomePhones img,
+  .hazeHomePhones img:nth-child(n) {
+    position: static;
+    width: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 767px) {
+  .hazeHero {
+    padding-top: 96px; /* clear of the close button */
+  }
+
+  .hazeHeroTop {
+    padding: 0 20px;
+  }
+
+  .hazeHeroTitle {
+    padding-left: 0;
+  }
+
+  .hazeHeroMeta {
+    gap: 12px;
+    padding-left: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .hazeHeroMeta dt {
+    flex-basis: 80px;
+  }
+
+  .hazeIntroCard {
+    gap: 64px;
+    padding: 32px 24px;
+  }
+
+  .hazeIntroCard p {
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .hazeIntroCard p span {
+    display: inline; /* the desktop line breaks don't fit a phone */
+  }
+
+  .hazeApproach {
+    padding: 80px 20px;
+    white-space: normal; /* the desktop line breaks don't fit a phone */
+  }
+
+  .hazeTaste,
+  .hazeHome {
+    white-space: normal;
+  }
+
+  .hazeHome {
+    padding: 64px 20px;
+  }
+
+  .hazeHomePhones {
+    gap: 8px;
+  }
+
+  .hazeHomePhones img,
+  .hazeHomePhones img:nth-child(n) {
+    width: calc((100% - 16px) / 3);
+  }
+
+  .hazeMood {
+    padding-top: 64px;
+  }
+
+  .hazeMoodText {
+    padding: 0 20px;
+    white-space: normal;
+  }
+
+  .hazeMoodGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 32px;
+  }
+
+  .hazeMoodPhone {
+    width: 50%;
+    border-radius: 12px;
+  }
+
+  .hazeLibrary {
+    padding-top: 64px;
+  }
+
+  .hazeLibraryGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    margin-top: 32px;
+  }
+
+  .hazeLibraryTall {
+    grid-row: auto;
+  }
+
+  .hazeLibraryPhoneCell {
+    padding: 24px 0;
+  }
+
+  .hazeLibraryGrid .hazeLibraryPhone {
+    width: 40%;
+  }
+
+  .hazeProto {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 64px;
+  }
+
+  .hazeProtoText {
+    padding: 0 4px;
+    white-space: normal;
+  }
+
+  .hazeProtoPanel {
+    aspect-ratio: 3 / 4;
+  }
+
+  .hazeBrand {
+    padding: 64px 4px;
+    white-space: normal;
+  }
+
+  .hazeBrandGroup {
+    margin-top: 64px;
+  }
+
+  .hazeBrandGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hazeCredits {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 64px 20px;
+  }
+
+  .hazeTasteText {
+    padding: 64px 20px 0;
+  }
+
+  .hazeTasteScreens {
+    gap: 12px;
+    padding: 0 20px;
+  }
+
+  .hazeTasteScreens img,
+  .hazeTasteScreens img:nth-child(n) {
+    width: calc(50% - 6px);
+    border-radius: 12px;
+  }
+}
+
 .scrollCue {
   display: none; /* hidden for now — remove this line to bring the mouse cue back */
   position: absolute;
@@ -3931,5 +4880,59 @@ h3.sfTitle {
 
   .retrospectiveSection {
     padding: 80px 0;
+  }
+}
+
+/* Phones: the 1564 container (81.46vw = the 178px edge at 1920) is too narrow,
+   go back to plain 16px gutters. */
+@media (max-width: 767px) {
+  .hazeBrand,
+  .moodStage,
+  .moodFlowText {
+    width: calc(100% - 32px);
+    margin-left: 16px;
+  }
+
+  /* the side-by-side set shrinks to thumbnails here: square on top, cards below */
+  .moodSet {
+    height: auto;
+  }
+
+  .moodSquare {
+    position: relative;
+    width: 100cqw;
+    border-radius: 16px;
+  }
+
+  .moodLabel {
+    font-size: 6cqw;
+  }
+
+  .moodCards {
+    position: static;
+    margin-top: 3cqw;
+  }
+
+  .moodCard {
+    width: 32cqw;
+    border-radius: 2.4cqw;
+  }
+
+  /* set height = square 100 + gap 3 + card 32 x 2532/1170 = 172.25% of the stage */
+  .moodFlow {
+    margin-top: calc(60px - (100vh - 1.7225 * (100vw - 32px)) / 2);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .moodFlow {
+    margin-top: 0;
+  }
+}
+
+/* Laptops and below: the intro card's designed line breaks no longer fit, let the text flow */
+@media (max-width: 1399px) {
+  .hazeIntroCard p span {
+    display: inline;
   }
 }

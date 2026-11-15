@@ -623,7 +623,167 @@ const SLEEFIT_CASE_STUDY = {
   },
 }
 
+// haze breaks the shared hero: a type-only opener over the brand film
+const HAZE_CASE_STUDY = {
+  pageBackground: '#F5F7F8',
+  closeButtonDark: true, // the page opens on bare #F5F7F8, where the light button disappears
+  hazeHero: {
+    title: 'Your music,',
+    titleItalic: 'your haze.',
+    meta: [
+      { label: 'Type', value: 'Concept project · 실제 서비스 아님' },
+      { label: 'Duration', value: '2 days' },
+      { label: 'Role', value: 'Concept, Branding, UX/UI, Design System, Prototype' },
+      { label: 'Tools', value: 'Claude · Claude Design · Claude Code · Higgsfield · GPT' },
+    ],
+    video: 'portfolio/haze/video_film_main.mp4',
+  },
+  hazeIntro: {
+    image: 'portfolio/haze/intro-phone.webp',
+    title: '아이디어 하나를 AI로\n얼마나 빨리, 얼마나 멀리,\n얼마나 잘 만들 수 있을까?',
+    body: 'haze는 실제 서비스가 아닙니다. AI와 함께 아이디어 하나를 결과물까지 끌고 가면\n어디까지 갈 수 있는지 확인해 본 실험입니다. 아이디어 한 줄에서 출발해\n브랜드, 디자인 시스템, IA, 화면 50개, 실제로 눌러볼 수 있는 프로토타입, 브랜드 굿즈까지\n이틀 만에 만들었습니다. 콘셉트와 방향, 시안 선택, 수정 지시는 직접 했고, AI는 실행 속도를 맡았습니다.',
+  },
+  // the keyword sphere (HazeSphere) sits on the right
+  hazeApproach: {
+    label: 'PROJECT APPROACH',
+    lead: 'A single line of thought became a working prototype in 48 hours.\nIdea, experience, rules, screens, and\ninteraction took shape not in a straight line,\nbut in orbit. Each step reshaped the others,\nand AI turned every decision into form, faster.',
+    title: '하나의 생각이,\n하나의 경험이 되기까지.',
+    body: '아이디어는 브랜드의 분위기로, 분위기는 화면과 인터랙션으로 이어집니다.\n그리고 화면에서 발견한 가능성은 다시 처음의 생각을 바꿉니다.\nhaze는 기획과 디자인, 프로토타입을 오가며 개인화된 음악 경험을 구체화한 프로젝트입니다.',
+  },
+  // full-bleed photo with the onboarding screens staggered over its bottom edge
+  hazeTaste: {
+    background: 'portfolio/haze/image 492.png',
+    title: '당신의 음악 취향이,\n하나의 색으로.',
+    body: '좋아하는 아티스트와 장르, 음악을 듣는 순간을 고르면\nhaze가 그 취향을 하나의 색으로 만들고, 그 색에 맞는 음악을 추천합니다.',
+    screens: [
+      'portfolio/haze/01-onboarding-02-artists.png',
+      'portfolio/haze/01-onboarding-03-genre-mood.png',
+      'portfolio/haze/01-onboarding-04-moments.png',
+      'portfolio/haze/01-onboarding-05-first-color.png',
+    ],
+  },
+  hazeDevices: { image: 'portfolio/haze/image 493.png' },
+  // home screen in three framed phones (@2x exports); order: right (top of home), left, middle
+  hazeHome: {
+    title: '완성된 취향으로\n채워지는 음악의 첫 화면.',
+    body: '나를 위한 추천곡부터 새로운 음악, 아티스트 소식까지.\n이번 주 나의 색을 확인하고, 지금 듣고 싶은 음악을 바로 찾을 수 있습니다.',
+    phones: [
+      'portfolio/haze/iPhone 16 & 17 Pro - 1.png',
+      'portfolio/haze/iPhone 16 & 17 Pro - 3.png',
+      'portfolio/haze/iPhone 16 & 17 Pro - 4.png',
+    ],
+  },
+  // null = image not delivered yet (gray slot)
+  hazeMood: {
+    title: '지금의 무드에 맞춰,\n음악에 더 깊이.',
+    body: '에너지, 차분, 집중처럼 지금의 상황과 기분으로 음악을 고를 수 있습니다.\n무드를 바꾸면 추천도, 화면의 색도 함께 달라집니다.',
+    mockup: 'portfolio/haze/mood-mockup.webp', // left column (square)
+    phone: 'portfolio/haze/mood-listen.webp', // "무드로 듣기" screen (690x2000)
+    // pinned scroll: set 1 → hold → set 2 → hold → release (HazeMoodSets)
+    sets: [
+      {
+        photo: 'portfolio/haze/image 494.png',
+        label: '환불',
+        cards: [
+          'portfolio/haze/player/neon.webp',
+          'portfolio/haze/now-playing-06-whiplash.png',
+          'portfolio/haze/now-playing-01-crazy.png',
+        ],
+      },
+      {
+        photo: 'portfolio/haze/image 495.png',
+        label: '파티',
+        cards: [
+          'portfolio/haze/player/supershy.webp',
+          'portfolio/haze/now-playing-02-mantra.png',
+          'portfolio/haze/now-playing-17-apt.png',
+        ],
+      },
+    ],
+    // after the sets: copy + an endless zigzag strip of players (autoplay, no user control)
+    flow: {
+      body: '재생 중인 앨범의 색은 플레이어 화면 전체에 그라디언트로 번집니다.\n곡이 바뀔 때마다 화면을 감싸는 색, 그 곡만의 haze도 함께 바뀝니다.',
+      players: [
+        'howsweet', 'hypeboy', 'iloveu', 'supershy', 'mantra', 'ditto', 'sum', 'crazy', 'annawintour',
+        'mars', 'apt', 'supernatural', 'whiplash', 'attention', 'likejennie', 'omg', 'breakmysoul', 'neon',
+      ].map((name) => `portfolio/haze/player/${name}.webp`), // even count keeps the zigzag seamless
+    },
+  },
+  // bento: tall photo | (wide photo / centered phone), then the dark album panel
+  hazeLibrary: {
+    title: '듣던 음악에서\n아티스트와 앨범까지.',
+    body: '최근 들은 음악, 아티스트 페이지와 소식, 앨범까지 한 흐름으로 이었습니다.\n앨범 페이지의 헤더도 앨범의 색을 따라, 어디서든 지금 듣는 음악의 분위기가 이어집니다.',
+    tall: 'portfolio/haze/recent-hands.webp',
+    wide: 'portfolio/haze/Rectangle 1446.png',
+    phone: 'portfolio/haze/artist-news.webp', // "내 아티스트 소식"
+    panel: 'portfolio/haze/Frame 1978.png',
+  },
+  // copy left, the live prototype (HazeProto) in a phone on a dark panel right
+  hazeProto: {
+    label: 'PROTOTYPE',
+    title: '직접 눌러보는\nhaze 프로토타입.',
+    body: '온보딩부터 홈, 검색, 플레이리스트, 플레이어까지\nClaude Design으로 만든 프로토타입이 이 페이지에서 그대로 동작합니다.\n화면을 직접 눌러 보세요.',
+    // corner captions on the panel: top-left, top-right, bottom-left, bottom-right
+    captions: ['haze', 'Interactive prototype', 'Onboarding · Home · Search · Player', 'Tap to explore'],
+  },
+  // labelled image groups in a 2-column grid; full = spans both columns. w/h reserve the space.
+  hazeBrand: {
+    title: '앱을 넘어,\n일상으로 이어지는 haze.',
+    body: '심볼의 구조와 여백 규칙을 먼저 정하고,\n앱 아이콘부터 굿즈, 공연장 스크린까지 같은 규칙으로 확장했습니다.',
+    groups: [
+      {
+        label: 'A.LOGO',
+        items: [
+          { src: 'portfolio/haze/brand/logo-guide.png', w: 1560, h: 981, full: true },
+          { src: 'portfolio/haze/brand/logo-dock.png', w: 772, h: 984 },
+          { src: 'portfolio/haze/brand/logo-profile.webp', w: 772, h: 984 },
+        ],
+      },
+      {
+        label: 'B.BRAND',
+        items: [
+          { src: 'portfolio/haze/brand/hoodie.webp', w: 772, h: 1004 },
+          { src: 'portfolio/haze/brand/bag.webp', w: 772, h: 1004 },
+          { src: 'portfolio/haze/brand/card.png', w: 772, h: 1004 },
+          { src: 'portfolio/haze/brand/lanyard.webp', w: 772, h: 1004 },
+          { src: 'portfolio/haze/brand/stage.webp', w: 1560, h: 1028, full: true },
+        ],
+      },
+    ],
+  },
+  // closing credits: project title, then who did what
+  hazeCredits: {
+    title: 'haze\nMusic App Concept Project',
+    columns: [
+      {
+        heading: 'Concept & Design',
+        groups: [
+          { label: 'Concept · Branding', names: ['안찬영'] },
+          { label: 'UX/UI · Design System', names: ['안찬영'] },
+          { label: 'Prototype', names: ['안찬영'] },
+        ],
+      },
+      {
+        heading: 'Made with AI',
+        groups: [
+          { label: 'Idea · Writing', names: ['Claude'] },
+          { label: 'Design', names: ['Claude Design'] },
+          { label: 'Build', names: ['Claude Code'] },
+          { label: 'Film · Imagery', names: ['Higgsfield', 'GPT'] },
+        ],
+      },
+    ],
+  },
+}
+
 export const PROJECTS = [
+  {
+    id: 'haze',
+    title: 'haze - 음악 앱 컨셉',
+    tags: ['Branding', 'UX/UI', 'Prototype'],
+    image: 'portfolio/thumb_haze.webp',
+    caseStudy: HAZE_CASE_STUDY,
+  },
   {
     id: 'sleefit',
     title: 'SleeFit - 운동일지 앱',

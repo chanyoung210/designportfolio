@@ -87,7 +87,13 @@ export function ProjectModal({ project, onClose }) {
         className={styles.backdrop}
         style={{ background: activeProject?.caseStudy?.pageBackground }}
       />
-      <button ref={closeBtnRef} type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
+      <button
+        ref={closeBtnRef}
+        type="button"
+        className={`${styles.closeBtn} ${activeProject?.caseStudy?.closeButtonDark ? styles.closeBtnDark : ''}`}
+        onClick={onClose}
+        aria-label="Close"
+      >
         <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
           <path d="M1 1L8 8L15 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

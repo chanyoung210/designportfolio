@@ -2,6 +2,9 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './ProjectCaseStudy.module.css'
+import { HazeSphere } from './HazeSphere.jsx'
+import { HazeMoodSets } from './HazeMoodSets.jsx'
+import { HazeProtoPhone } from '../HazeProto/HazeProto.jsx'
 
 // Hands-off looping carousel: advances one card every `interval` ms and grows
 // the centered card. The list is tripled so the track can keep moving right;
@@ -366,6 +369,213 @@ export function ProjectCaseStudy({ project, scrollerRef }) {
 
   return (
     <Fragment>
+      {cs.hazeHero && (
+        <div className={styles.hazeHero}>
+          <div className={styles.hazeHeroTop}>
+            <h2 className={styles.hazeHeroTitle}>
+              <span>{cs.hazeHero.title}</span>
+              <em>{cs.hazeHero.titleItalic}</em>
+            </h2>
+            <dl className={styles.hazeHeroMeta}>
+              {cs.hazeHero.meta.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className={styles.hazeHeroFilm}>
+            <video src={cs.hazeHero.video} autoPlay loop muted playsInline />
+          </div>
+        </div>
+      )}
+
+      {cs.hazeIntro && (
+        <div className={styles.hazeIntro}>
+          <img className={styles.hazeIntroImage} src={cs.hazeIntro.image} alt="" loading="lazy" ref={registerSection} />
+          <div className={styles.hazeIntroCard} ref={registerSection}>
+            <h3>{cs.hazeIntro.title}</h3>
+            <p>
+              {cs.hazeIntro.body.split('\n').map((line) => (
+                <span key={line}>{line} </span>
+              ))}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {cs.hazeApproach && (
+        <div className={styles.hazeApproach}>
+          <div>
+            <p className={styles.hazeApproachLabel} ref={registerSection}>{cs.hazeApproach.label}</p>
+            <p className={styles.hazeApproachLead} ref={registerSection}>{cs.hazeApproach.lead}</p>
+          </div>
+          <HazeSphere className={styles.hazeApproachOrb} />
+          <div>
+            <h3 className={styles.hazeApproachTitle} ref={registerSection}>{cs.hazeApproach.title}</h3>
+            <p className={styles.hazeApproachBody} ref={registerSection}>{cs.hazeApproach.body}</p>
+          </div>
+        </div>
+      )}
+
+      {cs.hazeTaste && (
+        <div className={styles.hazeTaste}>
+          <img className={styles.hazeTasteBg} src={cs.hazeTaste.background} alt="" loading="lazy" />
+          <div className={styles.hazeTasteText}>
+            <h3 className={styles.hazeApproachTitle} ref={registerSection}>{cs.hazeTaste.title}</h3>
+            <p className={styles.hazeApproachBody} ref={registerSection}>{cs.hazeTaste.body}</p>
+          </div>
+          <div className={styles.hazeTasteScreens}>
+            {cs.hazeTaste.screens.map((src) => (
+              <img key={src} src={src} alt="" loading="lazy" ref={registerSection} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {cs.hazeDevices && (
+        <div className={styles.hazeDevices}>
+          <img src={cs.hazeDevices.image} alt="" loading="lazy" ref={registerSection} />
+        </div>
+      )}
+
+      {cs.hazeHome && (
+        <div className={styles.hazeHome}>
+          <div className={styles.hazeHomeText}>
+            <h3 className={styles.hazeApproachTitle} ref={registerSection}>{cs.hazeHome.title}</h3>
+            <p className={styles.hazeApproachBody} ref={registerSection}>{cs.hazeHome.body}</p>
+          </div>
+          <div className={styles.hazeHomePhones}>
+            {cs.hazeHome.phones.map((src) => (
+              <img key={src} src={src} alt="" loading="lazy" ref={registerSection} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {cs.hazeMood && (
+        <div className={styles.hazeMood}>
+          <div className={styles.hazeMoodText}>
+            <h3 className={styles.hazeApproachTitle} ref={registerSection}>{cs.hazeMood.title}</h3>
+            <p className={styles.hazeApproachBody} ref={registerSection}>{cs.hazeMood.body}</p>
+          </div>
+          <div className={styles.hazeMoodGrid}>
+            {cs.hazeMood.mockup ? (
+              <img className={styles.hazeMoodMockup} src={cs.hazeMood.mockup} alt="" loading="lazy" ref={registerSection} />
+            ) : (
+              <div className={styles.hazeMoodMockup} ref={registerSection} />
+            )}
+            <div className={styles.hazeMoodPhoneCell}>
+              {cs.hazeMood.phone ? (
+                <img className={styles.hazeMoodPhone} src={cs.hazeMood.phone} alt="" loading="lazy" ref={registerSection} />
+              ) : (
+                <div className={styles.hazeMoodPhone} ref={registerSection} />
+              )}
+            </div>
+          </div>
+          <HazeMoodSets sets={cs.hazeMood.sets} scrollerRef={scrollerRef} />
+          <div className={styles.moodFlow}>
+            <p className={`${styles.hazeApproachBody} ${styles.moodFlowText}`} ref={registerSection}>
+              {cs.hazeMood.flow.body}
+            </p>
+            <div className={styles.moodFlowStrip} aria-hidden="true">
+              {/* two copies: the track slides one copy's width, then loops */}
+              <div className={styles.moodFlowTrack}>
+                {/* not lazy: cards clipped by the strip never "intersect", so they'd pop in blank */}
+                {[...cs.hazeMood.flow.players, ...cs.hazeMood.flow.players].map((src, i) => (
+                  <img key={i} src={src} alt="" fetchpriority="low" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {cs.hazeLibrary && (
+        <div className={styles.hazeLibrary}>
+          <div className={styles.hazeMoodText}>
+            <h3 className={styles.hazeApproachTitle} ref={registerSection}>{cs.hazeLibrary.title}</h3>
+            <p className={styles.hazeApproachBody} ref={registerSection}>{cs.hazeLibrary.body}</p>
+          </div>
+          <div className={styles.hazeLibraryGrid}>
+            <img className={styles.hazeLibraryTall} src={cs.hazeLibrary.tall} alt="" loading="lazy" ref={registerSection} />
+            <img className={styles.hazeLibraryWide} src={cs.hazeLibrary.wide} alt="" loading="lazy" ref={registerSection} />
+            <div className={styles.hazeLibraryPhoneCell}>
+              {cs.hazeLibrary.phone ? (
+                <img className={styles.hazeLibraryPhone} src={cs.hazeLibrary.phone} alt="" loading="lazy" ref={registerSection} />
+              ) : (
+                <div className={styles.hazeLibraryPhone} ref={registerSection} />
+              )}
+            </div>
+            <img className={styles.hazeLibraryPanel} src={cs.hazeLibrary.panel} alt="" loading="lazy" ref={registerSection} />
+          </div>
+        </div>
+      )}
+
+      {cs.hazeProto && (
+        <div className={styles.hazeProto}>
+          <div className={styles.hazeProtoText}>
+            <p className={styles.hazeApproachLabel} ref={registerSection}>{cs.hazeProto.label}</p>
+            <h3 className={styles.hazeApproachTitle} ref={registerSection}>{cs.hazeProto.title}</h3>
+            <p className={styles.hazeApproachBody} ref={registerSection}>{cs.hazeProto.body}</p>
+          </div>
+          <div className={styles.hazeProtoPanel}>
+            {cs.hazeProto.captions.map((c) => (
+              <span key={c} className={styles.hazeProtoCaption}>{c}</span>
+            ))}
+            <HazeProtoPhone className={styles.hazeProtoPhone} />
+          </div>
+        </div>
+      )}
+
+      {cs.hazeBrand && (
+        <div className={styles.hazeBrand}>
+          <h3 className={styles.hazeApproachTitle} ref={registerSection}>{cs.hazeBrand.title}</h3>
+          <p className={styles.hazeApproachBody} ref={registerSection}>{cs.hazeBrand.body}</p>
+          {cs.hazeBrand.groups.map((g) => (
+            <div key={g.label} className={styles.hazeBrandGroup}>
+              <p className={styles.hazeApproachLabel} ref={registerSection}>{g.label}</p>
+              <div className={styles.hazeBrandGrid}>
+                {g.items.map((it) => (
+                  <img
+                    key={it.src}
+                    className={it.full ? styles.hazeBrandFull : undefined}
+                    src={it.src}
+                    width={it.w}
+                    height={it.h}
+                    alt=""
+                    loading="lazy"
+                    ref={registerSection}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {cs.hazeCredits && (
+        <div className={styles.hazeCredits}>
+          <h3 ref={registerSection}>{cs.hazeCredits.title}</h3>
+          {cs.hazeCredits.columns.map((col) => (
+            <div key={col.heading} ref={registerSection}>
+              <h4>{col.heading}</h4>
+              <dl>
+                {col.groups.map((g) => (
+                  <div key={g.label}>
+                    <dt>{g.label}</dt>
+                    {g.names.map((n) => (
+                      <dd key={n}>{n}</dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      )}
+
       {!cs.heroImage ? null : cs.heroStacked ? (
         <div className={styles.heroStacked}>
           {heroBar}

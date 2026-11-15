@@ -1,4 +1,4 @@
-import { createElement, Fragment, useEffect, useState } from 'react'
+import { createElement, Fragment, useEffect, useRef, useState } from 'react'
 
 // Runs the haze prototype exported from Claude Design (Proto.dc.html) as-is, so a re-export
 // from the canvas only means replacing that file. Implements the slice of the .dc.html format
@@ -123,5 +123,41 @@ export default function HazeProto({ src = `${DIR}Proto.dc.html` }) {
       <style>{app.css}</style>
       {app.render(app.logic.renderVals())}
     </>
+  )
+}
+
+// The prototype in a 390x844 phone, scaled to `fill` of its parent's height (never above `max`).
+// Mounts only once it nears the viewport, so the export and its images load on demand.
+export function HazeProtoPhone({ className, fill = 0.757, max = 0.954 }) {
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    const box = el.parentElement
+    const ro = new ResizeObserver(() => {
+      el.style.scale = Math.min(max, (box.clientHeight * fill) / el.offsetHeight)
+    })
+    ro.observe(box)
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '600px' }
+    )
+    io.observe(el)
+    return () => {
+      ro.disconnect()
+      io.disconnect()
+    }
+  }, [fill, max])
+
+  return (
+    <div ref={ref} className={className}>
+      {near && <HazeProto />}
+    </div>
   )
 }
