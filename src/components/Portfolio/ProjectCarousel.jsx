@@ -15,6 +15,8 @@ const MAX_CARD_H = BASE_H + CENTER_EXTRA_H
 const STAGE_RESERVED_H = 320 // 160px clear above and below the centered card
 // phones stack the corner copy into taller blocks above and below the row
 const MOBILE_STAGE_RESERVED_H = 380
+// finger travel (px) that still counts as a tap, roughly the OS tap slop
+const TAP_SLOP = 16
 
 function ScrambleText({ text, active, duration, className }) {
   const display = useScramble(text, { active, duration })
@@ -227,7 +229,7 @@ export function ProjectCarousel({ active }) {
       window.scrollTo({ top: drag.scrollY - dx * drag.ratio, behavior: 'instant' })
     }
 
-    const onEnd = () => {
+    const onEnd = (e) => {
       if (drag?.locked) {
         const st = scrollTriggerRef.current
         const from = Math.round((drag.scrollY - st.start) / drag.perCard)
@@ -235,7 +237,14 @@ export function ProjectCarousel({ active }) {
         if (to === from && Math.abs(drag.dx) > 30) to -= Math.sign(drag.dx) // a short flick still turns a card
         to = Math.max(0, Math.min(last, to))
         window.scrollTo({ top: st.start + to * drag.perCard, behavior: 'smooth' })
-        swallowClick = true // releasing over a card must not open its modal
+        // A thumb tap often drifts past the 8px axis lock. That used to count as a
+        // swipe and swallow the click, so the card "sometimes" wouldn't open.
+        // Under TAP_SLOP it's still a tap: open the card under the finger ourselves
+        // (the browser may or may not fire its own click after a cancelled move).
+        const t = e.changedTouches?.[0]
+        const card = Math.abs(drag.dx) <= TAP_SLOP && t && document.elementFromPoint(t.clientX, t.clientY)?.closest(`.${styles.card}`)
+        card?.click()
+        swallowClick = true // the browser's own click (if any) must not open a second time / open after a real swipe
       }
       drag = null
     }

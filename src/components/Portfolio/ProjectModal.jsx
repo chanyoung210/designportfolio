@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { gsap } from 'gsap'
 import { ProjectCaseStudy } from './ProjectCaseStudy.jsx'
 import styles from './ProjectModal.module.css'
@@ -80,7 +81,10 @@ export function ProjectModal({ project, onClose }) {
 
   if (!rendered) return null
 
-  return (
+  // Portaled to <body>: the Portfolio section fades its own opacity in and out
+  // with scroll, and a fixed overlay inside it inherits that (and its stacking),
+  // so the modal could open invisible or under later sections.
+  return createPortal(
     <div className={styles.overlay}>
       <div
         ref={backdropRef}
@@ -105,6 +109,7 @@ export function ProjectModal({ project, onClose }) {
           <h2 className={styles.title}>{activeProject?.title}</h2>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

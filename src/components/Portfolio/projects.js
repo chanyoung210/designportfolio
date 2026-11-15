@@ -778,13 +778,6 @@ const HAZE_CASE_STUDY = {
 
 export const PROJECTS = [
   {
-    id: 'haze',
-    title: 'haze - 음악 앱 컨셉',
-    tags: ['Branding', 'UX/UI', 'Prototype'],
-    image: 'portfolio/thumb_haze.webp',
-    caseStudy: HAZE_CASE_STUDY,
-  },
-  {
     id: 'sleefit',
     title: 'SleeFit - 운동일지 앱',
     tags: ['UX/UI', 'Build'],
@@ -797,6 +790,13 @@ export const PROJECTS = [
     tags: ['UI Design', 'Design System', 'Handoff'],
     image: 'portfolio/thumb_almond.png',
     caseStudy: ALMOND_CASE_STUDY,
+  },
+  {
+    id: 'haze',
+    title: 'haze - 음악 앱 컨셉',
+    tags: ['Branding', 'UX/UI', 'AI Project'],
+    image: 'portfolio/thumb_haze.webp',
+    caseStudy: HAZE_CASE_STUDY,
   },
   {
     id: 'aiweb',
