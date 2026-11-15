@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mood Scroll Test</title>
+<style>
+  /* Proportions measured from the mock: content width 704 = 100cqw.
+     square 359, cards 126x273 starting at x 297, top offset 45, gap 14, set gap 45. */
+  body { margin: 0; background: #f3f4f6; font-family: system-ui, sans-serif; }
+  .spacer { display: grid; place-items: center; color: #9aa0a8; font-size: 14px; }
+  .pin { height: 100vh; display: grid; place-items: center; }
+  .stage { container-type: inline-size; width: min(1200px, 100% - 32px); display: grid; }
+  .set { grid-area: 1 / 1; position: relative; height: 51cqw; } /* both sets share one spot; set 2 replaces set 1 */
+  .square { position: absolute; top: 0; left: 0; width: 51cqw; aspect-ratio: 1; border-radius: 2.3cqw; background: #2b2b2b; overflow: hidden; }
+  .set:nth-child(2) .square { background: #3d5a80; }
+  .label { position: absolute; left: 4.5cqw; bottom: 5cqw; margin: 0; color: #fff; font-size: 3.2cqw; font-weight: 700; }
+  .label i { font: italic 400 1em Georgia, serif; }
+  .cards { position: absolute; top: 6.4cqw; left: 42.2cqw; display: flex; gap: 2cqw; }
+  .card { width: 17.9cqw; aspect-ratio: 126 / 273; border-radius: 1.2cqw; background: #e1e4e9; box-shadow: 0 1cqw 3cqw rgb(0 0 0 / .1);
+          display: grid; place-items: center; color: #8a9099; font-size: 1.4cqw; }
+  /* No motion: no pin, sets simply stacked. */
+  @media (prefers-reduced-motion: reduce) {
+    .pin { height: auto; }
+    .set { grid-area: auto; }
+    .set + .set { margin-top: 6.4cqw; }
+  }
+</style>
+</head>
+<body>
+<div class="spacer" style="height: 1500px">↓ 스크롤</div>
+
+<section class="pin">
+  <div class="stage">
+    <div class="set">
+      <div class="square"><p class="label">환불 <i>MOOD</i></p></div>
+      <div class="cards"><div class="card">Card 1</div><div class="card">Card 2</div><div class="card">Card 3</div></div>
+    </div>
+    <div class="set">
+      <div class="square"><p class="label">파티 <i>MOOD</i></p></div>
+      <div class="cards"><div class="card">Card 1</div><div class="card">Card 2</div><div class="card">Card 3</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer" style="height: 800px"></div>
+
+<script type="module">
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+
+  // Pinned full screen: set 1 plays → HOLD px more scroll → set 1 leaves, set 2 plays → HOLD px more → unpin.
+  // Every step reverses when scrolled back, so it can be re-watched without a reload.
+  const HOLD = 1000 // extra scroll per step (~100px per mouse-wheel notch). Tune here.
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pin = document.querySelector('.pin')
+    const [set1, set2] = pin.querySelectorAll('.set')
+    const defaults = { y: 80, autoAlpha: 0, duration: 0.9, ease: 'power3.out' }
+    const pinST = ScrollTrigger.create({ trigger: pin, start: 'top top', end: `+=${HOLD * 2}`, pin: true })
+    // Absolute positions off the pin's start: using `pin` as trigger would get pushed past the pin spacing.
+    const at = px => ({ start: () => pinST.start + px, toggleActions: 'play none none reverse' })
+    const reveal = (tl, set) => tl
+      .from(set.querySelector('.square'), {})
+      .from(set.querySelector('.label'), { y: 30 }, '-=0.5')
+      .from(set.querySelectorAll('.card'), { stagger: 0.12 }, '-=0.6')
+
+    reveal(gsap.timeline({ scrollTrigger: at(0), defaults }), set1)
+    reveal(gsap.timeline({ scrollTrigger: at(HOLD), defaults })
+      .to(set1, { y: -80, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }), set2)
+  }
+</script>
+</body>
+</html>
