@@ -10,7 +10,7 @@ function Scramble({ text, active, duration, onDone, className }) {
 const TITLE_UNITS = ['PLAYING', 'WITH', 'THE', 'DESIGN']
 const TAGLINE = '_Design, and Design Again'
 
-export function Hero() {
+export function Hero({ onIntroDone }) {
   // 0..3 = TITLE_UNITS index in progress, 4 = tagline in progress, 5 = title block done
   const [titleStep, setTitleStep] = useState(0)
 
@@ -44,7 +44,10 @@ export function Hero() {
               text={TAGLINE}
               active={titleStep === TITLE_UNITS.length}
               duration={200}
-              onDone={() => setTitleStep(TITLE_UNITS.length + 1)}
+              onDone={() => {
+                setTitleStep(TITLE_UNITS.length + 1)
+                onIntroDone?.()
+              }}
             />
             <img src="hero/img_hero_horse.png" alt="" width="24" height="24" />
           </div>
