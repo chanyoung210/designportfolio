@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Letter Popup Test</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" />
+<style>
+  :root { --bg: #020202; --fg: #f5f5f0; --accent: #6dffb8; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+         font-family: 'Pretendard Variable', Pretendard, sans-serif; }
+  .switch { position: fixed; top: 20px; left: 20px; display: flex; gap: 6px; font-size: 13px; }
+  .switch a { color: #c2c2c2; text-decoration: none; padding: 6px 14px; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; }
+  .switch a[aria-current] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+  .hint { position: fixed; top: 50%; left: 50%; translate: -50% -50%; width: calc(100% - 32px); margin: 0;
+          color: rgb(255 255 255 / .28); font-size: 14px; text-align: center; word-break: keep-all; }
+
+  /* ---------- envelope: natural size 300x196, parked in the corner at scale .3 ---------- */
+  .env { position: fixed; z-index: 20; left: 50%; top: 50%; width: 300px; height: 196px; margin: -98px 0 0 -150px;
+         padding: 0; border: 0; background: none; cursor: pointer; visibility: hidden; transition: translate .25s; }
+  .env.is-idle:hover { translate: 0 -4px; }
+  .env:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 14px; }
+  .env-in { position: absolute; inset: 0; transform-origin: 50% 90%; }
+  .env.is-idle .env-in { animation: wiggle 2.8s ease-in-out infinite; }
+  @keyframes wiggle {
+    0%, 70%, 100% { rotate: 0deg } 74% { rotate: -9deg } 78% { rotate: 8deg }
+    82% { rotate: -6deg } 86% { rotate: 4deg } 90% { rotate: -2deg }
+  }
+  .env svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* white paper so it reads on the black site */
+  .env-back rect { fill: #e4e4de; stroke: rgb(0 0 0 / .06); }
+  .env-front path { fill: #f7f7f2; stroke: rgb(0 0 0 / .08); stroke-linejoin: round; }
+  .env-front { filter: drop-shadow(0 -1px 1.5px rgb(0 0 0 / .1)); }
+  .env-letter { position: absolute; inset: 7% 4%; border-radius: 8px; background: #0e0e0e;
+                box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); }
+  .env-letter::before { content: ''; position: absolute; left: 12%; right: 12%; top: 14%; height: 30%;
+                        background: repeating-linear-gradient(transparent 0 9px, rgb(255 255 255 / .12) 9px 11px); }
+  .env-flap { position: absolute; inset: 0; transform-origin: 50% 0; }
+  .env-flap-shape path { fill: #fbfbf7; stroke: rgb(0 0 0 / .08); stroke-linejoin: round; }
+  .env-flap-shape { filter: drop-shadow(0 2px 3px rgb(0 0 0 / .14)); }
+  .env .env-seal { inset: auto; left: 50%; top: 57%; width: 48px; height: 48px; margin: -24px 0 0 -24px;
+                   filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
+
+  /* ---------- letter card ---------- */
+  .backdrop { position: fixed; inset: 0; z-index: 10; background: rgb(2 2 2 / .62); opacity: 0; visibility: hidden;
+              backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .dialog-wrap { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px;
+                 pointer-events: none; visibility: hidden; }
+  .card { pointer-events: auto; width: min(400px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+          background: #0e0e0e; border: 1px solid rgb(255 255 255 / .14); border-radius: 20px;
+          box-shadow: 0 30px 80px rgb(0 0 0 / .7); }
+  .scene { position: relative; height: 280px; overflow: hidden; border-bottom: 1px solid rgb(255 255 255 / .08); }
+  .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .top-star { position: absolute; width: 28px; height: 28px; opacity: 0;
+              filter: drop-shadow(0 0 4px #6dffb8) drop-shadow(0 0 12px rgb(109 255 184 / .7)); }
+  .bunny { position: absolute; width: 60px; opacity: 0; overflow: visible; }
+  .twitch { transform-box: fill-box; transform-origin: 50% 90%; animation: twitch 5s infinite; }
+  .eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 3.8s infinite; transition: opacity .15s; }
+  .eyes-closed { opacity: 0; transition: opacity .15s; }
+  .cheeks { opacity: .75; transition: opacity .4s; }
+  /* pettable once it has thrown the star */
+  .bunny { pointer-events: none; }
+  .bunny.is-ready { pointer-events: auto; cursor: grab; touch-action: none; }
+  .is-petted .eyes { opacity: 0; }
+  .is-petted .eyes-closed, .is-petted .cheeks { opacity: 1; }
+  .is-petted .twitch { animation: none; }
+  @keyframes twitch { 0%, 88%, 100% { transform: rotate(0) } 91% { transform: rotate(14deg) } 94% { transform: rotate(-4deg) } }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+
+  .letter-body { padding: 28px 28px 24px; }
+  .letter-body h2 { margin: 0 0 18px; font: italic 400 34px/1.05 'Instrument Serif', serif; letter-spacing: -.01em; }
+  .letter-body h2 span { color: var(--accent); }
+  .letter-body p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #c9c9c4; word-break: keep-all; }
+  .letter-body .sign { margin-top: 18px; font-size: 13px; color: #8c8c88; }
+  .close { display: block; width: 100%; margin-top: 22px; padding: 13px; border: 1px solid rgb(255 255 255 / .2);
+           border-radius: 999px; background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer;
+           transition: background .2s, color .2s; }
+  .close:hover { background: var(--fg); color: var(--bg); }
+  .close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 480px) { .scene { height: 240px; } .letter-body { padding: 24px 22px 20px; } }
+  @media (prefers-reduced-motion: reduce) { .env.is-idle .env-in, .twitch, .eyes { animation: none; } }
+</style>
+</head>
+<body>
+<nav class="switch"><a href="?v=bunny">토끼</a><a href="?v=tree">트리</a></nav>
+<p class="hint">인트로가 끝났다고 가정하고 1.4초 뒤 우측 하단에 편지가 도착해요</p>
+
+<button class="env" type="button" aria-label="연말 편지 열기">
+  <span class="env-in">
+    <svg class="env-back" viewBox="0 0 300 196" aria-hidden="true"><rect x=".5" y=".5" width="299" height="195" rx="12" /></svg>
+    <span class="env-letter"></span>
+    <svg class="env-front" viewBox="0 0 300 196" aria-hidden="true">
+      <path d="M.5 8 L150 112 L299.5 8 V184 A11.5 11.5 0 0 1 288 195.5 H12 A11.5 11.5 0 0 1 .5 184 Z" />
+    </svg>
+    <span class="env-flap">
+      <svg class="env-flap-shape" viewBox="0 0 300 196" aria-hidden="true">
+        <path d="M.5 12 A11.5 11.5 0 0 1 12 .5 H288 A11.5 11.5 0 0 1 299.5 12 L156 113 Q150 117 144 113 Z" />
+      </svg>
+      <!-- red wax seal: lumpy blob (path set in JS), stamped ring + sparkle pressed in -->
+      <svg class="env-seal" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <radialGradient id="wax" cx=".38" cy=".32" r=".75">
+            <stop offset="0" stop-color="#ff6f6f" /><stop offset=".55" stop-color="#d9363d" /><stop offset="1" stop-color="#97161f" />
+          </radialGradient>
+        </defs>
+        <path class="wax-blob" fill="url(#wax)" />
+        <circle cx="24.6" cy="24.6" r="13.5" fill="none" stroke="#ff8f8f" stroke-opacity=".55" />
+        <circle cx="24" cy="24" r="13.5" fill="none" stroke="#8f1219" stroke-opacity=".8" stroke-width="1.4" />
+        <path d="M24 14c.9 7 3 9.1 10 10-7 .9-9.1 3-10 10-.9-7-3-9.1-10-10 7-.9 9.1-3 10-10z" fill="#ff8f8f" fill-opacity=".55" transform="translate(.7 .7)" />
+        <path d="M24 14c.9 7 3 9.1 10 10-7 .9-9.1 3-10 10-.9-7-3-9.1-10-10 7-.9 9.1-3 10-10z" fill="#8f1219" />
+        <ellipse cx="16" cy="13.5" rx="5" ry="2.6" fill="#fff" opacity=".28" transform="rotate(-35 16 13.5)" />
+      </svg>
+    </span>
+  </span>
+</button>
+
+<div class="backdrop"></div>
+<div class="dialog-wrap">
+  <section class="card" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="scene">
+      <canvas aria-hidden="true"></canvas>
+      <img class="top-star" src="common/ico_star.svg" alt="" />
+      <!-- original bunny (not a licensed character): mochi body, red scarf -->
+      <svg class="bunny" viewBox="0 0 60 64" aria-hidden="true">
+        <g class="bun-body">
+          <g class="ear-l">
+            <ellipse cx="21" cy="15" rx="5.5" ry="13" transform="rotate(-12 21 15)" fill="#f5f5f0" />
+            <ellipse cx="21" cy="16" rx="2.3" ry="8.5" transform="rotate(-12 21 15)" fill="#ffc9d6" />
+          </g>
+          <g class="ear-r"><g class="twitch">
+            <ellipse cx="39" cy="15" rx="5.5" ry="13" transform="rotate(12 39 15)" fill="#f5f5f0" />
+            <ellipse cx="39" cy="16" rx="2.3" ry="8.5" transform="rotate(12 39 15)" fill="#ffc9d6" />
+          </g></g>
+          <path d="M8 45C8 31 18 25 30 25s22 6 22 20c0 10-8 15-22 15S8 55 8 45z" fill="#f5f5f0" />
+          <path d="M12 47q18 8 36 0v5q-18 8-36 0z" fill="#e5484d" />
+          <path d="M38 52l3 9 5-2-2-8z" fill="#c4363b" />
+          <g class="look">
+            <g class="eyes" fill="#1c1c1c"><ellipse cx="23" cy="38" rx="1.9" ry="2.3" /><ellipse cx="37" cy="38" rx="1.9" ry="2.3" /></g>
+            <g class="eyes-closed" fill="none" stroke="#1c1c1c" stroke-width="1.3" stroke-linecap="round">
+              <path d="M20.6 38q2.4 2.2 4.8 0" /><path d="M34.6 38q2.4 2.2 4.8 0" />
+            </g>
+          </g>
+          <g class="cheeks" fill="#ffb3c7"><ellipse cx="18.5" cy="42" rx="3" ry="1.7" /><ellipse cx="41.5" cy="42" rx="3" ry="1.7" /></g>
+          <path d="M28 41.6q2 1.6 4 0" fill="none" stroke="#1c1c1c" stroke-width="1.2" stroke-linecap="round" />
+          <g fill="#f0f0ea" stroke="#c9c9bf" stroke-width=".9">
+            <ellipse class="arm-l" cx="8" cy="48" rx="4.6" ry="3.2" />
+            <ellipse class="arm-r" cx="52" cy="48" rx="4.6" ry="3.2" />
+          </g>
+          <ellipse cx="23" cy="60" rx="5" ry="2.6" fill="#e4e4dc" /><ellipse cx="37" cy="60" rx="5" ry="2.6" fill="#e4e4dc" />
+        </g>
+      </svg>
+    </div>
+    <div class="letter-body">
+      <h2 id="letter-title" lang="en">Merry Christmas<br /><span>&amp;</span> Happy New Year</h2>
+      <p>안녕하세요.</p>
+      <p>바쁘신 와중에 시간 내어 제 작업을 봐주셔서 감사합니다.<br />올 한 해도 정말 수고 많으셨습니다.</p>
+      <p>따뜻한 연말 보내시고,<br />내년에도 더 좋은 작업으로 인사드리겠습니다.</p>
+      <p class="sign">2026년 겨울, 안찬영 드림</p>
+      <button class="close" type="button">닫기</button>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+  import { gsap } from 'gsap'
+
+  const $ = s => document.querySelector(s)
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce) gsap.globalTimeline.timeScale(20) // same sequence, near-instant
+
+  const bunnyMode = new URLSearchParams(location.search).get('v') !== 'tree' // bunny is the default
+  $(`.switch a[href="?v=${bunnyMode ? 'bunny' : 'tree'}"]`).setAttribute('aria-current', 'page')
+  const bunny = bunnyMode ? $('.bunny') : ($('.bunny').remove(), null)
+
+  const env = $('.env'), flap = $('.env-flap'), seal = $('.env-seal'), letter = $('.env-letter')
+  const backdrop = $('.backdrop'), wrap = $('.dialog-wrap'), card = $('.card'), closeBtn = $('.close')
+  const canvas = $('canvas'), ctx = canvas.getContext('2d'), topStar = $('.top-star')
+
+  /* ---------- tree particles (cone of glowing dots, additive blend so no depth sort) ---------- */
+  const MINT = '109,255,184', WHITE = '245,245,240', RED = '240,78,84', GOLD = '255,204,102'
+  const TAU = Math.PI * 2, TILT = .18, rnd = Math.random
+  const sprites = {}
+  for (const c of [MINT, WHITE, RED, GOLD]) {
+    const s = document.createElement('canvas'); s.width = s.height = 64
+    const g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+    gr.addColorStop(0, `rgba(${c},1)`); gr.addColorStop(.18, `rgba(${c},.85)`)
+    gr.addColorStop(.4, `rgba(${c},.22)`); gr.addColorStop(1, `rgba(${c},0)`)
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); sprites[c] = s
+  }
+  // h: 0 base → 1 tip, r: 0..1 of base radius, a: angle
+  const pts = []
+  for (let k = 0; k < 2; k++) for (let i = 0; i < 260; i++) { // two garland spirals
+    const h = i / 260
+    pts.push({ h, r: (1 - h) * (.97 + rnd() * .06), a: h * 5.5 * TAU + k * Math.PI, s: 9, c: k ? WHITE : MINT, o: 1 })
+  }
+  for (let i = 0; i < 650; i++) { // body, denser near the base
+    const h = 1 - Math.sqrt(rnd())
+    pts.push({ h, r: (1 - h) * (.55 + .45 * rnd()), a: rnd() * TAU, s: 4 + rnd() * 3, c: rnd() < .7 ? MINT : WHITE, o: .55 })
+  }
+  for (let i = 0; i < 40; i++) { // twinkling lights
+    const h = rnd() * .85
+    pts.push({ h, r: (1 - h) * .95, a: rnd() * TAU, s: 13, c: WHITE, o: 1, tw: rnd() * TAU })
+  }
+  for (let i = 0; i < 120; i++) pts.push({ h: 0, r: 1.05 + rnd() * .35, a: rnd() * TAU, s: 4, c: WHITE, o: .35 }) // floor ring
+  const baubles = Array.from({ length: 22 }, (_, i) => { // solid ornaments on the surface
+    const h = .08 + i / 22 * .78
+    return { h, r: (1 - h) * 1.02, a: i * 2.4, c: i % 3 ? RED : GOLD }
+  })
+  const snow = Array.from({ length: 45 }, () => ({ x: rnd(), y: rnd(), v: .03 + rnd() * .05, s: 3 + rnd() * 3, ph: rnd() * TAU }))
+  const sparks = []
+  const tree = { p: 0, star: 0 } // tweened by GSAP
+  const S = {}
+
+
+  function layoutScene() {
+    S.w = canvas.parentElement.clientWidth; S.h = canvas.parentElement.clientHeight
+    const dpr = Math.min(devicePixelRatio || 1, 2)
+    canvas.width = S.w * dpr; canvas.height = S.h * dpr
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.globalCompositeOperation = 'lighter'
+    S.cx = S.w * (bunny ? .42 : .5); S.baseY = S.h * .86; S.TH = S.h * .68; S.R = S.TH * .4; S.topY = S.baseY - S.TH
+    gsap.set(topStar, { left: S.cx - 14, top: S.topY - 14 })
+    if (bunny) { S.bx = S.cx + S.R * .8; S.by = S.baseY - 58; gsap.set(bunny, { left: S.bx, top: S.by }) }
+  }
+
+  function sprite(c, x, y, size, alpha) {
+    ctx.globalAlpha = alpha
+    ctx.drawImage(sprites[c], x - size / 2, y - size / 2, size, size)
+  }
+
+  let raf = 0, last = 0, rot = 0
+  // top → bottom build: the tip shows first, the floor ring last; points drop into place
+  function place(q, g) {
+    q.v = Math.min(1, (g * 1.3 - (1 - q.h)) / .3)
+    if (q.v <= 0) return false
+    const a = q.a + rot, z = Math.sin(a)
+    q.d = (z + 1) / 2 // 0 back, 1 front
+    q.x = S.cx + Math.cos(a) * q.r * S.R
+    q.y = S.baseY - q.h * S.TH + z * q.r * S.R * TILT - (1 - q.v) * 10
+    return true
+  }
+  function loop(t) {
+    const dt = reduce ? 0 : Math.min(.05, (t - (last || t)) / 1000); last = t
+    rot += dt * .5
+    const g = tree.p
+    ctx.clearRect(0, 0, S.w, S.h)
+    sprite(MINT, S.cx, S.baseY - S.TH * .45, S.TH * 1.7, .12 * g)
+    for (const q of pts) {
+      if (!place(q, g)) continue
+      const tw = q.tw === undefined ? 1 : .35 + .65 * (.5 + .5 * Math.sin(t * .003 + q.tw))
+      sprite(q.c, q.x, q.y, q.s * (.6 + .7 * q.d), q.o * q.v * (.2 + .8 * q.d) * tw)
+    }
+    const shown = baubles.filter(q => place(q, g))
+    for (const q of shown) sprite(q.c, q.x, q.y, 22 * (.6 + .6 * q.d), .5 * q.v * (.15 + .85 * q.d))
+    ctx.globalCompositeOperation = 'source-over' // solid bead + highlight over the glow
+    for (const q of shown) {
+      const k = .7 + .5 * q.d
+      ctx.globalAlpha = q.v * (.25 + .75 * q.d)
+      ctx.fillStyle = `rgb(${q.c})`; ctx.beginPath(); ctx.arc(q.x, q.y, 2.8 * k, 0, TAU); ctx.fill()
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q.x - k, q.y - k, .9 * k, 0, TAU); ctx.fill()
+    }
+    ctx.globalCompositeOperation = 'lighter'
+    if (tree.star) sprite(MINT, S.cx, S.topY, 90, .5 * tree.star * (.85 + .15 * Math.sin(t * .004)))
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i]
+      p.vy += 120 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.2
+      if (p.life <= 0) { sparks.splice(i, 1); continue }
+      sprite(p.c, p.x, p.y, 3 + 6 * p.life, p.life)
+    }
+    for (const f of snow) {
+      f.y += f.v * dt; if (f.y > 1.05) f.y = -.05
+      sprite(WHITE, f.x * S.w + Math.sin(t * .0008 + f.ph) * 8, f.y * S.h, f.s, .35 * Math.min(1, g * 2))
+    }
+    raf = requestAnimationFrame(loop)
+  }
+
+  function lightUp() {
+    if (!reduce) for (let i = 0; i < 40; i++) {
+      const a = rnd() * TAU, v = 30 + rnd() * 90
+      sparks.push({ x: S.cx, y: S.topY, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: 1, c: i % 3 ? MINT : WHITE })
+    }
+    gsap.to(tree, { star: 1, duration: .8 })
+    gsap.fromTo(topStar, { scale: 1.5 }, { scale: 1, duration: .5, ease: 'back.out(3)' })
+  }
+
+  // tree version: star drops onto the tip
+  const starDrop = () => gsap.timeline()
+    .fromTo(topStar, { y: -60, rotation: -180, scale: .4, opacity: 0 }, { y: 0, rotation: 0, scale: 1, opacity: 1, duration: .7, ease: 'back.out(1.8)' })
+    .add(lightUp)
+
+  // bunny version: hops in, pulls out the star, tosses it onto the tip
+  function bunnyScene() {
+    const k = 60 / 60, hx = S.bx + 7 * k - S.cx, hy = S.by + 32 * k - S.topY // raised paw, relative to the tip
+    const body = bunny.querySelector('.bun-body'), arm = bunny.querySelector('.arm-l'), armR = bunny.querySelector('.arm-r')
+    const L = '11 48', B = '30 61' // left shoulder, feet
+    return gsap.timeline()
+      .fromTo(bunny, { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 1.08, ease: 'none' })
+      .to(body, { y: -14, duration: .18, ease: 'power1.out', yoyo: true, repeat: 5 }, 0)
+      // pull the star out
+      .to(arm, { rotation: 75, svgOrigin: L, duration: .3, ease: 'back.out(2)' }, 1.2)
+      .fromTo(topStar, { x: hx, y: hy, scale: 0, opacity: 0 }, { scale: .8, opacity: 1, duration: .35, ease: 'back.out(3)' }, 1.3)
+      // wind-up: lean back and squash, paw cocks behind the head, star rides along
+      .to(body, { rotation: 8, scaleX: 1.04, scaleY: .94, svgOrigin: B, duration: .35, ease: 'sine.inOut' }, 1.75)
+      .to(arm, { rotation: 125, svgOrigin: L, duration: .35, ease: 'sine.inOut' }, 1.75)
+      .to(topStar, { x: hx + 6, y: hy + 1, duration: .35, ease: 'sine.inOut' }, 1.75)
+      // throw: snap forward and stretch up, arm follows through past, then everything wobbles to rest
+      .to(body, { rotation: -10, scaleX: .96, scaleY: 1.06, y: -5, svgOrigin: B, duration: .18, ease: 'power2.in' }, 2.1)
+      .to(arm, { rotation: 25, svgOrigin: L, duration: .18, ease: 'power2.in' }, 2.1)
+      .to(arm, { rotation: -30, svgOrigin: L, duration: .22, ease: 'power2.out' }, 2.28)
+      .to(arm, { rotation: 0, svgOrigin: L, duration: .7, ease: 'elastic.out(1, .45)' }, 2.5)
+      .to(body, { rotation: 0, scaleX: 1, scaleY: 1, y: 0, svgOrigin: B, duration: .8, ease: 'elastic.out(1, .5)' }, 2.3)
+      // star flight, released at the top of the swing
+      .to(topStar, { x: 0, rotation: 360, duration: .85, ease: 'none' }, 2.25)
+      .to(topStar, { y: -40, duration: .5, ease: 'power2.out' }, 2.25)
+      .to(topStar, { y: 0, scale: 1, duration: .35, ease: 'power2.in' }, 2.75)
+      .add(lightUp, 3.1)
+      .to(body, { y: -10, duration: .15, ease: 'power1.out', yoyo: true, repeat: 1 }, 3.2)
+      .add(() => { // keeps waving: raise, two flaps, lower, short rest
+        bunny.classList.add('is-ready')
+        wave = gsap.timeline({ repeat: -1, repeatDelay: .8 })
+          .to(armR, { rotation: -75, svgOrigin: '49 48', duration: .25, ease: 'power2.out' })
+          .to(armR, { rotation: -25, svgOrigin: '49 48', duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 3 })
+          .to(armR, { rotation: 0, svgOrigin: '49 48', duration: .3, ease: 'power2.inOut' })
+      }, 3.55)
+  }
+
+  /* ---------- envelope: arrives in the corner, wiggles ---------- */
+  $('.wax-blob').setAttribute('d', 'M' + Array.from({ length: 72 }, (_, i) => { // slightly lumpy circle
+    const a = i / 72 * TAU, r = 21 + 1.3 * Math.sin(a * 5 + .6) + .8 * Math.sin(a * 11)
+    return `${(24 + Math.cos(a) * r).toFixed(2)} ${(24 + Math.sin(a) * r).toFixed(2)}`
+  }).join('L') + 'Z')
+  const CORNER = .3
+  const corner = () => {
+    const m = innerWidth < 768 ? 16 : 32
+    return { x: innerWidth / 2 - m - 150 * CORNER, y: innerHeight / 2 - m - 98 * CORNER, scale: CORNER }
+  }
+  let state = 'idle' // idle → opening → open → closing
+  let wave // bunny's endless wave, killed on close
+  gsap.set(env, { ...corner(), visibility: 'visible' })
+  gsap.from(env, { delay: 1.4, y: '+=60', opacity: 0, duration: .7, ease: 'back.out(1.6)', onComplete: () => env.classList.add('is-idle') })
+  addEventListener('resize', () => state === 'idle' ? gsap.set(env, corner()) : layoutScene())
+
+  env.addEventListener('click', () => {
+    if (state !== 'idle') return
+    state = 'opening'
+    env.classList.remove('is-idle')
+    document.documentElement.style.overflow = 'hidden'
+    layoutScene()
+    raf = requestAnimationFrame(loop)
+    gsap.timeline()
+      .to(backdrop, { autoAlpha: 1, duration: .5 }, 0)
+      // scale so the letter is exactly card-wide: the card then only grows downward, never sideways
+      .to(env, { x: 0, y: 0, scale: card.offsetWidth / letter.offsetWidth, opacity: 1, duration: .8, ease: 'power3.inOut' }, 0)
+      .to(seal, { scale: 0, opacity: 0, duration: .25, ease: 'back.in(2)' }, .75)
+      .to(flap, { rotateX: 180, transformPerspective: 900, duration: .55, ease: 'power2.inOut' }, .9)
+      .set(flap, { zIndex: -1 }, 1.17) // edge-on: tuck behind the letter
+      .to(letter, { y: -120, duration: .55, ease: 'power2.out' }, 1.25)
+      .add(reveal, 1.85)
+  })
+
+  // the risen letter grows into the card (FLIP), envelope falls away
+  function reveal() {
+    const a = letter.getBoundingClientRect()
+    wrap.style.visibility = 'visible'
+    const b = card.getBoundingClientRect()
+    gsap.set(letter, { opacity: 0 })
+    gsap.timeline()
+      .fromTo(card, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, transformOrigin: '0 0' },
+                    { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .75, ease: 'power3.inOut' }, 0)
+      .to(env, { y: '+=' + innerHeight * .5, opacity: 0, duration: .55, ease: 'power2.in', onComplete: () => env.remove() }, 0)
+      .to(tree, { p: 1, duration: 2.4, ease: 'power1.inOut' }, .5)
+      .from('.letter-body > *', { opacity: 0, y: 14, duration: .6, stagger: .08, ease: 'power2.out' }, .8)
+      .add(() => { state = 'open'; closeBtn.focus({ preventScroll: true }) }, .9)
+      .add(bunny ? bunnyScene() : starDrop(), bunny ? 2.6 : 2.9)
+  }
+
+  function close() {
+    if (state !== 'open') return
+    state = 'closing'
+    gsap.timeline({ onComplete: () => { cancelAnimationFrame(raf); wave?.kill(); if (bunny) gsap.killTweensOf(bunny); wrap.remove(); backdrop.remove(); document.documentElement.style.overflow = '' } })
+      .to(card, { y: 24, scale: .96, opacity: 0, transformOrigin: '50% 50%', duration: .45, ease: 'power2.in' })
+      .to(backdrop, { autoAlpha: 0, duration: .45 }, .1)
+  }
+  closeBtn.addEventListener('click', close)
+  backdrop.addEventListener('click', close)
+  addEventListener('keydown', e => {
+    if (state !== 'open') return
+    if (e.key === 'Escape') close()
+    else if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus() } // only focusable thing in the dialog
+  })
+
+  /* ---------- bunny: eyes follow the pointer; hover its head to pet it; afterwards it begs for more ---------- */
+  if (bunny) {
+    const scene = $('.scene'), body = bunny.querySelector('.bun-body'), look = bunny.querySelector('.look')
+    const earL = bunny.querySelector('.ear-l'), earR = bunny.querySelector('.ear-r')
+    const armL = bunny.querySelector('.arm-l'), armR = bunny.querySelector('.arm-r')
+    const clamp = (v, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v))
+    gsap.set(body, { svgOrigin: '30 61' }) // tilt / squish around the feet
+    gsap.set(armL, { svgOrigin: '11 48' }); gsap.set(armR, { svgOrigin: '49 48' }) // shoulders
+    const qx = gsap.quickTo(look, 'x', { duration: .35, ease: 'power3' })
+    const qy = gsap.quickTo(look, 'y', { duration: .35, ease: 'power3' })
+    const qr = gsap.quickTo(body, 'rotation', { duration: .5, ease: 'power3' })
+    const gaze = (dx, dy) => { qx(clamp(dx / 50) * 1.8); qy(clamp(dy / 50) * 1.4); qr(clamp(dx / 80) * 6) }
+    let mode = 'idle', px = 30, py = 40, dwell = 0, begEnd = 0, sway // mode: idle | pet | beg
+    const arms = { l: 0, r: 0 }
+
+    // "more please": both paws reach toward the pointer with grabby flaps, eager tiptoe bounce
+    function begTick(time) {
+      if (!bunny.isConnected) return gsap.ticker.remove(begTick)
+      const dx = px - 30, dy = py - 40
+      const a = dy < 0 ? Math.atan2(dy, dx) * 180 / Math.PI : dx > 0 ? 0 : -180 // upper half: -180 left … 0 right
+      const grab = Math.sin(time * 14) * 12
+      arms.l += (clamp(180 + a, 20, 150) + grab - arms.l) * .25
+      arms.r += (clamp(a, -150, -20) - grab - arms.r) * .25
+      gsap.set(armL, { rotation: arms.l }); gsap.set(armR, { rotation: arms.r })
+      gsap.set(body, { y: -Math.abs(Math.sin(time * 9)) * 3 })
+      gaze(dx, dy)
+    }
+
+    function setMode(m) {
+      if (m === mode) return
+      mode = m
+      clearTimeout(dwell); dwell = 0; clearTimeout(begEnd)
+      const pet = m === 'pet', d = pet ? .5 : .45, ease = pet ? 'power2.out' : 'back.out(2.5)'
+      bunny.classList.toggle('is-petted', pet) // eyes close, cheeks blush (CSS)
+      gsap.to(earL, { rotation: pet ? -105 : 0, svgOrigin: '24 27', duration: d, ease }) // ears flop down
+      gsap.to(earR, { rotation: pet ? 105 : 0, svgOrigin: '36 27', duration: d, ease })
+      gsap.to(body, { scaleX: pet ? 1.04 : 1, scaleY: pet ? .94 : 1, duration: d, ease })
+      sway?.kill(); gsap.ticker.remove(begTick)
+      gsap.to([armL, armR], { scaleX: m === 'beg' ? 1.4 : 1, duration: .25 }) // longer arms while reaching, so it reads
+      if (pet) { // melt and rock gently
+        wave?.pause()
+        gsap.to(armL, { rotation: 0, duration: .3 }); gsap.to(armR, { rotation: 0, duration: .3 })
+        qx(0); qy(0); qr(0)
+        sway = gsap.timeline()
+          .to(bunny, { rotation: -3, transformOrigin: '50% 95%', duration: .45, ease: 'sine.out' })
+          .to(bunny, { rotation: 3, duration: .9, ease: 'sine.inOut', yoyo: true, repeat: -1 })
+        return
+      }
+      gsap.to(bunny, { rotation: 0, duration: .35 })
+      if (m === 'beg') {
+        arms.l = gsap.getProperty(armL, 'rotation'); arms.r = gsap.getProperty(armR, 'rotation')
+        gsap.ticker.add(begTick)
+        begEnd = setTimeout(() => setMode('idle'), 3500) // gives up after a while
+      } else { // idle: paws down, back to waving
+        gsap.to(body, { y: 0, duration: .3 })
+        gsap.to(armL, { rotation: 0, duration: .4, ease: 'power2.out' })
+        gsap.to(armR, { rotation: 0, duration: .4, ease: 'power2.out', onComplete: () => mode === 'idle' && wave?.restart() })
+        qx(0); qy(0); qr(0)
+      }
+    }
+
+    scene.addEventListener('pointermove', e => {
+      if (!bunny.classList.contains('is-ready')) return
+      const r = bunny.getBoundingClientRect()
+      px = (e.clientX - r.left) / r.width * 60; py = (e.clientY - r.top) / r.height * 64 // SVG units
+      if (px > 4 && px < 56 && py > -6 && py < 46) { // over ears + head: a short dwell, then petting
+        if (mode !== 'pet' && !dwell) dwell = setTimeout(() => setMode('pet'), 120)
+      } else {
+        clearTimeout(dwell); dwell = 0
+        if (mode === 'pet') setMode('beg')
+        else if (mode === 'beg' && Math.hypot(px - 30, py - 40) > 200) setMode('idle')
+      }
+      if (mode === 'idle') Math.hypot(px - 30, py - 38) < 150 ? gaze(px - 30, py - 38) : gaze(0, 0)
+    })
+    scene.addEventListener('pointerleave', () => { // left the tree area (e.g. down into the letter): straight back to waving
+      clearTimeout(dwell); dwell = 0
+      setMode('idle'); gaze(0, 0)
+    })
+  }
+</script>
+</body>
+</html>

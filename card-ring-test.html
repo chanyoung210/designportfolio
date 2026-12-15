@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Card Ring Test</title>
+<style>
+  /* Geometry measured from the plus-ex worxphere video (card width = 1):
+     ring radius 1.98, camera distance 2.96, card 738x993, 36deg per slot. */
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff; font-family: system-ui, sans-serif; }
+  .frame { container-type: inline-size; position: relative; width: min(1260px, 100vw - 32px); aspect-ratio: 2258 / 1440; background: #000; border-radius: 24px; overflow: hidden; }
+  .stage { --w: 32.7cqw; --h: calc(var(--w) * 1.346); --r: calc(var(--w) * 1.98);
+           position: absolute; inset: 0; perspective: calc(var(--w) * 2.96); }
+  .ring { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .card { position: absolute; left: calc(50% - var(--w) / 2); top: calc(50% - var(--h) / 2);
+          width: var(--w); height: var(--h); box-sizing: border-box; padding: 4.5%;
+          border-radius: calc(var(--w) * .054); overflow: hidden; backface-visibility: hidden;
+          transform: rotateY(calc(var(--i) * 36deg)) translateZ(var(--r));
+          background: #d5dbe1; color: #182432; font-size: calc(var(--w) * .032); }
+  /* lighting: darkness per edge, set from JS each frame */
+  .card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+                 background: linear-gradient(90deg, rgb(0 0 0 / var(--sl, 0)), rgb(0 0 0 / var(--sr, 0))); }
+  .card b { display: block; font-size: 5em; line-height: 1.05; margin-top: 30%; }
+  .c-type { background: linear-gradient(#f2f2f2, #d9d9d9); }
+  .c-type b { font-size: 9em; }
+  .c-color i { position: absolute; inset: 22% 8% auto; aspect-ratio: 1; border-radius: 50%;
+               background: radial-gradient(#a9b4c0 0 17%, #f5faff 17.5% 33%, #78828c 33.5% 50%, #182432 50.5% 70.5%, transparent 71%); }
+  .c-dark { background: #182432; color: #e8edf2; text-align: center; }
+  .c-grid { background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), #b6c0ca 0 12.5%), #eef1f4; }
+  .c-shape i { position: absolute; inset: 30% 12% auto; aspect-ratio: 2 / 1; border-radius: 999px 999px 0 0;
+               background: radial-gradient(circle at 50% 100%, transparent 42%, #182432 42.5%); }
+</style>
+</head>
+<body>
+<section class="frame">
+  <div class="stage">
+    <div class="ring">
+      <div class="card c-color"><span>Color System</span><i></i></div>
+      <div class="card c-dark"><span>Statement</span><b>3D Card<br>Ring Test</b></div>
+      <div class="card c-shape"><span>Shape</span><i></i></div>
+      <div class="card c-grid"><span>Grid</span></div>
+      <div class="card c-type"><span>Typography</span><b>Aa</b></div>
+    </div>
+  </div>
+</section>
+<script type="module">
+  import { gsap } from 'gsap'
+
+  const STEP = 36  // 10 slots = 360deg; video measured 35.6deg
+  const HALF = 14  // half a card as seen from ring center: atan(0.5 / 1.98)
+  const lit = a => Math.min(1, Math.max(0, (66 - Math.abs(a)) / 36)) // 1 up front, 0 past ~66deg
+
+  const ring = document.querySelector('.ring')
+  ring.append(...[...ring.children].map(c => c.cloneNode(true))) // 5 designs x2 = 10 slots
+  const cards = [...ring.children]
+  cards.forEach((c, i) => c.style.setProperty('--i', i))
+
+  const state = { rot: 0 }
+  function render() {
+    ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${state.rot}deg)`
+    cards.forEach((c, i) => {
+      const a = (((i * STEP + state.rot) % 360) + 540) % 360 - 180 // card angle, -180..180
+      c.style.setProperty('--sl', (1 - lit(a - HALF)).toFixed(3))
+      c.style.setProperty('--sr', (1 - lit(a + HALF)).toFixed(3))
+    })
+  }
+  render()
+
+  // Video: one slot every 1.333s, no hold, expo.inOut (best fit, rms 0.024)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.to(state, { rot: `-=${STEP}`, duration: 4 / 3, ease: 'expo.inOut',
+                     repeat: -1, repeatRefresh: true, onUpdate: render })
+  }
+</script>
+</body>
+</html>
