@@ -1,0 +1,19 @@
+{
+  "name": "promo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "music": "node scripts/music.mjs",
+    "studio": "remotion studio src/index.jsx --public-dir=../public",
+    "render": "remotion render src/index.jsx Promo out/promo.mp4 --public-dir=../public",
+    "gif": "remotion render src/index.jsx Promo out/promo.gif --public-dir=../public --codec=gif --every-nth-frame=3 --scale=0.3333"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.536",
+    "@remotion/fonts": "4.0.536",
+    "@remotion/transitions": "4.0.536",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.536"
+  }
+}
