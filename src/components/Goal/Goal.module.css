@@ -73,6 +73,15 @@
   color: #6b6b6b; /* author tag sits back */
 }
 
+/* short laptop screens: keep the headline out from under the fixed nav */
+@media (min-width: 768px) and (max-height: 760px) {
+  .goal {
+    height: auto;
+    min-height: 100vh;
+    padding: 96px 100px 56px;
+  }
+}
+
 @media (max-width: 767px) {
   .goal {
     height: auto;

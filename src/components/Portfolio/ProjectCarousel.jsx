@@ -13,6 +13,10 @@ const STEP = CARD_W + GAP
 const CENTER_EXTRA_H = 87
 const MAX_CARD_H = BASE_H + CENTER_EXTRA_H
 const STAGE_RESERVED_H = 320 // 160px clear above and below the centered card
+// laptop heights: the copy hugs the edges (see the max-height block in the CSS), so the
+// cards get more room, shifted down because the title block is taller than the bottom line
+const SHORT_STAGE_RESERVED_H = 240
+const SHORT_STAGE_SHIFT_Y = 32
 // phones stack the corner copy into taller blocks above and below the row
 const MOBILE_STAGE_RESERVED_H = 380
 // finger travel (px) that still counts as a tap, roughly the OS tap slop
@@ -67,10 +71,13 @@ export function ProjectCarousel({ active }) {
   // would run into them, so shrink the row until it fits between.
   useEffect(() => {
     const mobile = window.matchMedia('(max-width: 767px)')
+    const short = window.matchMedia('(min-width: 768px) and (max-height: 900px)')
     const fit = () => {
-      const reserved = mobile.matches ? MOBILE_STAGE_RESERVED_H : STAGE_RESERVED_H
+      const reserved = mobile.matches ? MOBILE_STAGE_RESERVED_H : short.matches ? SHORT_STAGE_RESERVED_H : STAGE_RESERVED_H
       const scale = Math.min(1, (window.innerHeight - reserved) / MAX_CARD_H)
-      stageRef.current.style.transform = scale < 1 ? `scale(${scale})` : ''
+      const shift = short.matches ? `translateY(${SHORT_STAGE_SHIFT_Y}px) ` : ''
+      stageRef.current.style.transform = `${shift}scale(${scale})`
+      stageRef.current.style.setProperty('--stage-scale', scale) // keeps the small card copy readable
     }
     fit()
     window.addEventListener('resize', fit)
@@ -283,7 +290,7 @@ export function ProjectCarousel({ active }) {
             <div
               key={project.id}
               ref={(el) => (cardRefs.current[i] = el)}
-              className={`${styles.card} ${project.darkText ? styles.cardDarkText : ''}`}
+              className={`${styles.card} ${project.darkText ? styles.cardDarkText : ''} ${project.dimOnHover ? styles.cardDim : ''}`}
               onClick={() => setSelectedProject(project)}
             >
               <img src={project.image} alt="" className={styles.cardImage} />

@@ -86,7 +86,7 @@
   position: relative;
   flex: 0 0 365px;
   height: 487px;
-  border-radius: 28px;
+  border-radius: 9px;
   overflow: hidden;
   background: #0a0a0a;
   cursor: pointer;
@@ -109,11 +109,17 @@
   height: 100%;
   object-fit: cover;
   transform: scale(1);
-  transition: transform 0.35s ease;
+  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
 .card:hover .cardImage {
   transform: scale(1.3);
+}
+
+/* bright thumbnails (project.dimOnHover): the zoom slides light areas under the
+   white copy, so darken the image enough for it to read */
+.cardDim:hover .cardImage {
+  filter: brightness(0.45);
 }
 
 .cardTitle {
@@ -151,16 +157,62 @@
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-/* thumbnails with a light image (project.darkText) */
+/* thumbnails with a light image (project.darkText): the mockup starts right under the
+   title, so slide it down until the dark tags sit on the light background */
+.cardDarkText {
+  background: #fbfbfb;
+}
+
+.cardDarkText .cardImage {
+  object-position: top;
+  transform: translateY(34px);
+}
+
 .cardDarkText .cardTitle,
 .cardDarkText .cardTags,
 .cardDarkText .cardSeeMore {
   color: #222222;
 }
 
+.cardTitle,
+.cardTags {
+  transition: color 0.35s ease;
+}
+
+/* the dim turns the light image dark, so the copy flips to white with it */
+.cardDarkText:hover .cardTitle,
+.cardDarkText:hover .cardTags,
+.cardDarkText:hover .cardSeeMore {
+  color: #ffffff;
+}
+
 .card:hover .cardSeeMore {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Laptop heights: copy moves toward the edges so the cards don't have to shrink as much,
+   and the small card copy is counter-scaled to stay at 12px+ on screen. */
+@media (min-width: 768px) and (max-height: 900px) {
+  .title {
+    top: 84px;
+    font-size: 38px;
+    line-height: 1.2;
+  }
+
+  .topRight {
+    top: 84px;
+  }
+
+  .bottomLeft,
+  .bottomRight {
+    bottom: 40px;
+  }
+
+  .cardTags,
+  .cardSeeMore {
+    font-size: max(14px, calc(12px / var(--stage-scale, 1)));
+  }
 }
 
 /* Phones: title + top copy stacked at the top, the two bottom lines stacked

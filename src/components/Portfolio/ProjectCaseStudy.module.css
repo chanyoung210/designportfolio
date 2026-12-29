@@ -21,9 +21,10 @@
 
 .heroBar {
   position: absolute;
+  /* 1920 design in vw, capped: fixed sizes ran into the mockup on laptops */
   top: 80px;
-  left: 120px;
-  right: 120px;
+  left: min(120px, 6.25vw);
+  right: min(120px, 6.25vw);
   z-index: 1;
   display: flex;
   justify-content: space-between;
@@ -33,7 +34,7 @@
 .heroBarTitle {
   margin: 0;
   font-family: var(--font-hiikr);
-  font-size: 64px;
+  font-size: min(64px, 3.34vw);
   line-height: 1.1;
   color: #222222;
 }
@@ -42,7 +43,7 @@
   margin: 8px 0 0;
   font-family: var(--font-pretendard);
   font-weight: 400;
-  font-size: 20px;
+  font-size: clamp(14px, 1.04vw, 20px);
   color: #222222;
 }
 
@@ -63,7 +64,7 @@
 
 .heroStacked .heroBar {
   position: static;
-  padding: 0 120px;
+  padding: 0 min(120px, 6.25vw);
 }
 
 .heroStacked img {
@@ -1578,8 +1579,8 @@ h3.stakeholderTitle {
 
 .directionConceptText {
   position: absolute;
-  left: 80px;
-  bottom: 80px;
+  left: min(80px, 4.17vw);
+  bottom: min(80px, 4.17vw);
   color: #ffffff;
 }
 
@@ -1592,7 +1593,7 @@ h3.stakeholderTitle {
 .directionConceptText h4 {
   margin: 0;
   font-family: var(--font-hiikr);
-  font-size: 32px;
+  font-size: min(32px, 1.67vw);
   font-weight: 400;
   line-height: 1.6;
   white-space: pre-line;
@@ -1754,8 +1755,16 @@ h3.defineTitle {
     grid-template-columns: 1fr;
   }
 
+  /* caption in flow above the picture: 600px is too short to overlay it */
   .defineCard {
-    height: 600px;
+    flex-direction: column;
+    gap: 48px;
+    height: auto;
+    padding: 80px 24px;
+  }
+
+  .defineCard p {
+    position: static;
   }
 }
 
@@ -1938,8 +1947,15 @@ h3.systemTitle {
     grid-template-columns: 1fr;
   }
 
+  /* grow with the picture and keep it below the label; a fixed height cut tall screens off */
   .screensCard {
+    height: auto;
+    padding: 112px 0 64px;
+  }
+
+  .screensCardRight {
     height: 600px;
+    padding: 0;
   }
 }
 
@@ -2782,6 +2798,14 @@ h3.systemTitle {
   padding: 24px;
   font-size: 16px;
   font-weight: 400;
+}
+
+/* laptops: shrink the chips so all seven fit instead of cutting off the greys */
+@media (min-width: 768px) and (max-width: 1600px) {
+  .palette span {
+    flex-shrink: 1;
+    white-space: nowrap;
+  }
 }
 
 .elementsAssets {

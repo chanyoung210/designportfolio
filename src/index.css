@@ -92,6 +92,9 @@ body {
   font-family: var(--font-pretendard);
   font-size: var(--fs-16);
   line-height: var(--lh-body);
+  /* Korean breaks between words, never mid-word ("높였습니/다."), and no one-word last lines */
+  word-break: keep-all;
+  text-wrap: pretty;
   /* clip, not hidden: when ProjectModal locks <html>, an overflow-x:hidden body
      stops propagating to the viewport and becomes its own scroll container,
      which un-sticks every position:sticky (Portfolio part 1 jumped up by however
@@ -122,13 +125,6 @@ h4 {
    <img> inside sizes and positions as if it were a direct child. */
 picture {
   display: contents;
-}
-
-/* Narrow columns wrap Korean mid-word otherwise. */
-@media (max-width: 767px) {
-  body {
-    word-break: keep-all;
-  }
 }
 
 .glass {

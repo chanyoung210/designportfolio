@@ -19,7 +19,8 @@
 
 .label {
   font-family: var(--font-pretendard);
-  font-size: 70px;
+  /* four rows (48px padding + 1.6 line each) must fit under the nav on short laptops */
+  font-size: min(70px, calc(((100vh - 90px) / 4 - 48px) / 1.6));
   font-weight: 500;
   color: #ffffff;
   white-space: nowrap;

@@ -782,6 +782,7 @@ export const PROJECTS = [
     title: 'SleeFit - 운동일지 앱',
     tags: ['UX/UI', 'Build'],
     image: 'portfolio/thumb_sleefit.png',
+    dimOnHover: true,
     caseStudy: SLEEFIT_CASE_STUDY,
   },
   {
@@ -803,6 +804,7 @@ export const PROJECTS = [
     title: 'AIWEB 웹리뉴얼',
     tags: ['UX/UI', 'Publishing'],
     image: 'portfolio/thumb_aiweb.png',
+    dimOnHover: true,
     caseStudy: AIWEB_CASE_STUDY,
   },
   {
@@ -824,6 +826,7 @@ export const PROJECTS = [
     title: 'KB 블랙프라이데이',
     tags: ['Promotion', 'Banner', 'Detail Page'],
     image: 'portfolio/thumb_kookmin.png',
+    dimOnHover: true,
     darkText: true, // white thumbnail background
     caseStudy: KOOKMIN_CASE_STUDY,
   },

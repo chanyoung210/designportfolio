@@ -2,7 +2,8 @@
   /* Every length in the photo + title composition is a multiple of --u, so on
      phones they shrink as one piece and the photo never drifts off the title.
      The composition is as wide as "DESIGN" (~572u); the photo sits inside it. */
-  --u: 1px;
+  /* ~592u tall; the 190px keeps the photo clear of the nav on short laptop screens */
+  --u: min(1px, calc((100vh - 190px) / 592));
   position: relative;
   min-height: 100vh;
   display: flex;
